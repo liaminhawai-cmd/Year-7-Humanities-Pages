@@ -333,6 +333,75 @@ function steady(){ const n = Date.now(); if (n - lastTap < 400) return false; la
 const wc = t => (t || "").trim() ? t.trim().split(/\s+/).length : 0;
 
 /* ---------- read to me (as in the accessible CAT) ---------- */
+/* Chinese names are said in Mandarin. The screen text never changes: each term is the name as written
+   on the pages, the characters a Chinese voice says, and an English-voice respelling for when the
+   device has no Chinese voice. */
+const MANDARIN = [
+  ["Qin Shi Huang", "秦始皇", "Chin Shur Hwahng"],
+  ["Qin Shi Huangdi", "秦始皇帝", "Chin Shur Hwahng-dee"],
+  ["Qin Er Shi", "秦二世", "Chin Ar Shur"],
+  ["Ying Zheng", "嬴政", "Ying Jung"],
+  ["Huangdi", "皇帝", "Hwahng-dee"],
+  ["Xianyang", "咸阳", "Shee-en-yahng"],
+  ["Li Si", "李斯", "Lee Sir"],
+  ["Sima Qian", "司马迁", "Sir-mah Chee-en"],
+  ["Liu Bang", "刘邦", "Lee-oh Bahng"],
+  ["Gao Zu", "高祖", "Gow Dzoo"],
+  ["Xiang Yu", "项羽", "Shee-ahng Yoo"],
+  ["Zhao Gao", "赵高", "Jow Gow"],
+  ["Meng Tian", "蒙恬", "Mung Tee-en"],
+  ["Ma Feibai", "马非百", "Mah Fay-bye"],
+  ["Xiongnu", "匈奴", "Shee-ong-noo"],
+  ["Mutianyu", "慕田峪", "Moo-tee-en-yoo"],
+  ["Shanhai Pass", "山海关", "Shahn-high Pass"],
+  ["Wu Sangui", "吴三桂", "Woo Sahn-gway"],
+  ["Fu Hao", "妇好", "Foo How"],
+  ["Wu Ding", "武丁", "Woo Ding"],
+  ["Yinxu", "殷墟", "Yin-shoo"],
+  ["Anyang", "安阳", "Ahn-yahng"],
+  ["Laozi", "老子", "Lao-dzuh"],
+  ["Tao Te Ching", "道德经", "Dow Duh Jing"],
+  ["Zhang Lu", "张路", "Jahng Loo"],
+  ["Yinxi", "尹喜", "Yin-shee"],
+  ["Gu Kaizhi", "顾恺之", "Goo Kye-jur"],
+  ["Zhang Hua", "张华", "Jahng Hwah"],
+  ["Wang Jie", "王玠", "Wahng Jee-eh"],
+  ["Wuzong", "武宗", "Woo-dzong"],
+  ["Dunhuang", "敦煌", "Dun-hwahng"],
+  ["Mogao", "莫高", "Mwor-gow"],
+  ["Cai Lun", "蔡伦", "Tsye Lun"],
+  ["Zhang Qian", "张骞", "Jahng Chee-en"],
+  ["Wu Di", "武帝", "Woo Dee"],
+  ["Gongsun Hong", "公孙弘", "Gong-swun Hong"],
+  ["Chang'an", "长安", "Chahng-ahn"],
+  ["Ban Liang", "半两", "Bahn Lee-ahng"],
+  ["Qin", "秦", "Chin"],
+  ["Zhou", "周", "Joe"],
+  ["Shang", "商", "Shahng"],
+  ["Han", "汉", "Hahn"],
+  ["Ming", "明", "Ming"],
+  ["Xin", "新", "Shin"],
+  ["Qi", "齐", "Chee"],
+  ["Chu", "楚", "Choo"],
+  ["Wei", "魏", "Way"],
+  ["Zhao", "赵", "Jow"],
+  ["Feng", "冯", "Fung"]
+];
+const MAND = new Map(MANDARIN.map(m => [m[0], m]));
+/* the terms hold only letters, spaces and an apostrophe, so they need no escaping */
+const MAND_RE = new RegExp(String.raw`(?<![\p{L}\p{N}])(${MANDARIN.map(m => m[0]).sort((a, b) => b.length - a.length).join("|")})(?![\p{L}\p{N}])`, "gu");
+/* text -> [{ a, b, term }] covering the text in order; term is a MANDARIN entry or null */
+function segments(text){
+  const out = []; let at = 0, m;
+  MAND_RE.lastIndex = 0;
+  while ((m = MAND_RE.exec(text))) {
+    if (m.index > at) out.push({ a: at, b: m.index, term: null });
+    out.push({ a: m.index, b: m.index + m[0].length, term: MAND.get(m[0]) });
+    at = m.index + m[0].length;
+  }
+  if (at < text.length) out.push({ a: at, b: text.length, term: null });
+  return out;
+}
 const TTS = "speechSynthesis" in window;
 let voice = null;
 function pickVoice(){
@@ -341,11 +410,31 @@ function pickVoice(){
   voice = v.sort((a, b) => rank(a) - rank(b))[0] || null;
 }
 if (TTS) { pickVoice(); speechSynthesis.addEventListener("voiceschanged", pickVoice); }
+function zhVoice(){
+  const v = speechSynthesis.getVoices().filter(x => /^zh/i.test(x.lang));
+  const rank = x => (/^zh[-_]CN$/i.test(x.lang) ? 0 : 1) + (x.localService ? 0 : 3);
+  return v.sort((a, b) => rank(a) - rank(b))[0] || null;
+}
 function utter(text){ const u = new SpeechSynthesisUtterance(text); u.lang = voice ? voice.lang : "en-AU"; if (voice) u.voice = voice; u.rate = A.rate || .9; return u; }
+/* one utterance per segment; a term is said in Mandarin, or by the English voice from its respelling */
+function utterSeg(text, g){
+  if (!g.term) return utter(text.slice(g.a, g.b));
+  const zv = zhVoice();
+  if (!zv) return utter(g.term[2]);
+  const u = new SpeechSynthesisUtterance(g.term[1]); u.lang = zv.lang; u.voice = zv; u.rate = A.rate || .9; return u;
+}
+function speakSegs(text, hooks){
+  const list = segments(text).filter(g => g.term || /[\p{L}\p{N}]/u.test(text.slice(g.a, g.b)));
+  list.forEach((g, i) => {
+    const u = utterSeg(text, g);
+    if (hooks) hooks(u, g, i === list.length - 1);
+    speechSynthesis.speak(u);
+  });
+}
 let reading = null;
 function setReadUI(){ const b = $("readPage"); if (!b) return; b.hidden = !TTS; b.setAttribute("aria-pressed", !!reading); b.textContent = reading ? "■ Stop reading" : "🔊 Read this page"; }
 function stopReading(){ if (!TTS) return; const r = reading; reading = null; if (r && r.el) r.el.innerHTML = r.orig; speechSynthesis.cancel(); setReadUI(); }
-function speak(t){ if (!TTS) return; stopReading(); speechSynthesis.speak(utter(t)); }
+function speak(t){ if (!TTS) return; stopReading(); speakSegs(t.replace(/\s+/g, " ").trim()); }
 function readEls(els){
   if (!TTS) return;
   stopReading();
@@ -360,15 +449,20 @@ function readEls(els){
     text.replace(/\S+/g, (w, i) => { spans.push([i, i + w.length]); return w; });
     r.el = el; r.orig = el.innerHTML;
     el.innerHTML = spans.map(([a, b]) => `<span class="w">${esc(text.slice(a, b))}</span>`).join(" ");
-    const ws = el.querySelectorAll(".w"), u = utter(text);
-    u.onboundary = e => {
-      if (reading !== r || e.name === "sentence") return;
-      const k = spans.findIndex(([a, b]) => e.charIndex >= a && e.charIndex < b);
-      ws.forEach((w, j) => w.classList.toggle("now", j === k));
-      if (k >= 0) ws[k].scrollIntoView({ block:"nearest" });
+    const ws = el.querySelectorAll(".w");
+    const lit = on => {
+      ws.forEach((w, j) => w.classList.toggle("now", on(spans[j])));
+      const first = ws[spans.findIndex(on)]; if (first) first.scrollIntoView({ block:"nearest" });
     };
-    u.onend = u.onerror = () => setTimeout(next, 150);
-    speechSynthesis.speak(u);
+    speakSegs(text, (u, g, last) => {
+      if (g.term) u.onstart = () => { if (reading === r) lit(([a, b]) => a < g.b && b > g.a); };
+      else u.onboundary = e => {
+        if (reading !== r || e.name === "sentence") return;
+        const c = g.a + e.charIndex;
+        lit(([a, b]) => c >= a && c < b);
+      };
+      if (last) u.onend = u.onerror = () => setTimeout(next, 150);
+    });
   };
   next();
 }
