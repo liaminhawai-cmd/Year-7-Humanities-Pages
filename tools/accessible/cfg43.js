@@ -74,6 +74,9 @@ const CFG = {
      ],
      "a": "1 mark: he conquered the other six kingdoms, uniting China by 221 BCE.\n2 marks: links it to his new title: he then called himself Qin Shi Huang, the first emperor. [Early life]"
     }
+   ],
+   "pages": [
+    "textbook-p396.jpg"
    ]
   },
   {
@@ -113,6 +116,10 @@ const CFG = {
      ],
      "a": "Any two: money (currency); weights and measures; writing; laws; the width of cart axles (1 each). [Source 9.15, and the empire's new government]"
     }
+   ],
+   "pages": [
+    "textbook-p396.jpg",
+    "textbook-p397.jpg"
    ]
   },
   {
@@ -154,6 +161,9 @@ const CFG = {
      ],
      "a": "1 mark: his harsh rule, heavy taxes and forced labour angered people.\n2 marks: links it: he feared he would be killed, so he became isolated and searched for a way to live forever. [Qin Shi Huang's iron rule]"
     }
+   ],
+   "pages": [
+    "textbook-p397.jpg"
    ]
   },
   {
@@ -196,9 +206,13 @@ const CFG = {
      ],
      "a": "1 mark: his fairness and reforms eased the suffering and fear the Qin had caused.\n2 marks: sets it against the Qin: he gave jobs for talent and skill (merit), while the Qin ruled by fear, harsh laws and forced labour. [The Han Dynasty, page 424]"
     }
+   ],
+   "pages": [
+    "textbook-p424.jpg"
    ]
   }
  ],
+ "pagesCite": "From Oxford Big Ideas Geography | History 7: Australian Curriculum, pages 396 to 397, and Oxford Big Ideas Humanities 7: Victorian Curriculum, page 424 (Oxford University Press). For this class only.",
  "extra": {
   "label": "Going further (optional)",
   "task": "Going further · optional extension",

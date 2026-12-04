@@ -210,7 +210,6 @@
   <button type="button" class="big" id="lockBack">Back to full screen</button></div>
 </div>
 
-<script src="textbook.enc.js"></script>
 <script src="content.js"></script>
 <script>
 /* ======================================================================= */
@@ -290,6 +289,9 @@ const CFG = {
      ],
      "a": "1 mark: he conquered the other six kingdoms, uniting China by 221 BCE.\n2 marks: links it to his new title: he then called himself Qin Shi Huang, the first emperor. [Early life]"
     }
+   ],
+   "pages": [
+    "textbook-p396.jpg"
    ]
   },
   {
@@ -329,6 +331,10 @@ const CFG = {
      ],
      "a": "Any two: money (currency); weights and measures; writing; laws; the width of cart axles (1 each). [Source 9.15, and the empire's new government]"
     }
+   ],
+   "pages": [
+    "textbook-p396.jpg",
+    "textbook-p397.jpg"
    ]
   },
   {
@@ -370,6 +376,9 @@ const CFG = {
      ],
      "a": "1 mark: his harsh rule, heavy taxes and forced labour angered people.\n2 marks: links it: he feared he would be killed, so he became isolated and searched for a way to live forever. [Qin Shi Huang's iron rule]"
     }
+   ],
+   "pages": [
+    "textbook-p397.jpg"
    ]
   },
   {
@@ -412,9 +421,13 @@ const CFG = {
      ],
      "a": "1 mark: his fairness and reforms eased the suffering and fear the Qin had caused.\n2 marks: sets it against the Qin: he gave jobs for talent and skill (merit), while the Qin ruled by fear, harsh laws and forced labour. [The Han Dynasty, page 424]"
     }
+   ],
+   "pages": [
+    "textbook-p424.jpg"
    ]
   }
  ],
+ "pagesCite": "From Oxford Big Ideas Geography | History 7: Australian Curriculum, pages 396 to 397, and Oxford Big Ideas Humanities 7: Victorian Curriculum, page 424 (Oxford University Press). For this class only.",
  "extra": {
   "label": "Going further (optional)",
   "task": "Going further · optional extension",
@@ -621,6 +634,7 @@ const WORDS = CFG.words;
     + "main:has(.hubcard){padding:0;overflow:hidden}.wrap:has(.hubcard){max-width:none;height:100%;zoom:1}.card.hubcard{display:flex;flex-direction:column;padding:0;overflow:hidden;height:100%;min-height:360px;border:0;border-radius:0}.hubframe{flex:1 1 auto;width:100%;height:100%;border:0;background:#fff}"
     + ".nocopy{-webkit-user-select:none;user-select:none}.tbsrc{border-left:6px solid #176b87;padding:2px 12px;margin:8px 0}.tbsrc ul{margin:4px 0;padding-left:1.2em}.pastenote{color:#8a1c1c;font-weight:700;margin:4px 0}"
     + "main:has(.bumpcard){padding:0;overflow:hidden}.wrap:has(.bumpcard){max-width:none;height:100%;zoom:1}.card.bumpcard{display:flex;flex-direction:column;height:100%;min-height:360px;border:0;border-radius:0;padding:8px 12px}.bumpcard>.task{margin:0 0 4px}.bswap{margin:0 0 8px;align-items:center}.bswap .task{margin:0 12px 0 0}.bpane{flex:1 1 auto;min-height:0}.bpane[hidden]{display:none}.wallframe{width:100%;height:100%;border:0;border-radius:10px;background:#111}.anspane{overflow:auto;max-width:980px;width:100%;margin:0 auto}.anspane textarea{min-height:200px}"
+    + ".tbpages{display:flex;flex-direction:column;gap:10px}.tbpage{padding:0;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:zoom-in;overflow:hidden}.tbpage img{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none}.bigpage{position:fixed;inset:0;z-index:60;background:rgba(20,20,20,.92);overflow:auto;text-align:center;padding:0 0 24px}.bigpage[hidden]{display:none}.bigbar{position:sticky;top:0;padding:10px;text-align:right}.bigpage img{width:min(96vw,1150px);height:auto;background:#fff;border-radius:6px}"
     + ".readbox{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 16px;font-size:1.08em;line-height:1.6}"
     + ".facts,.parts{margin:8px 0 0;padding-left:1.3em}.facts li{margin:0 0 8px;list-style:none;padding:0}.plain{font-style:italic;color:#333;margin:2px 0 10px 12px;border-left:4px solid #bbb;padding-left:10px}"
     + ".psg{border-left:6px solid #176b87;background:#fff;border-radius:8px;padding:8px 14px;margin:8px 0}.src{max-width:100%;height:auto;border-radius:10px}img.tall{max-height:70vh;width:auto}.lnk{display:inline-block;margin-top:6px}.bandrow{margin:0 0 18px}";
@@ -1003,6 +1017,23 @@ let TB = null;
     TB = JSON.parse(new TextDecoder().decode(pt)); render();
   } catch (e) { try { localStorage.removeItem(LK); } catch (e2) {} }
 })();
+function pagesHtml(st){
+  if (!st.pages || !st.pages.length) return "";
+  return `<div class="tbpages nocopy">${st.pages.map(f => { const n = (f.match(/p(\d+)/) || [])[1] || "";
+      return `<button type="button" class="tbpage" data-bigpage="${esc(f)}" aria-label="Open textbook page ${n} big"><img src="${esc(f)}" alt="Textbook page ${n}" draggable="false"></button>`; }).join("")}</div>
+    <p class="note">Tap a page to open it big.</p>${CFG.pagesCite ? `<p class="cap">${esc(CFG.pagesCite)}</p>` : ""}`;
+}
+function openBigPage(f){
+  let o = $("bigpage");
+  if (!o) { o = document.createElement("div"); o.id = "bigpage"; o.className = "bigpage nocopy"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Textbook page");
+    o.innerHTML = '<div class="bigbar"><button type="button" class="big" id="bigClose">Close</button></div><img alt="" draggable="false">';
+    document.body.appendChild(o);
+    o.querySelector("#bigClose").onclick = () => { o.hidden = true; };
+    o.addEventListener("keydown", e => { if (e.key === "Escape") o.hidden = true; });
+    ["copy", "contextmenu", "dragstart"].forEach(ev => o.addEventListener(ev, e => e.preventDefault())); }
+  const im = o.querySelector("img"); im.src = f; im.alt = "Textbook page " + ((f.match(/p(\d+)/) || [])[1] || "");
+  o.hidden = false; o.scrollTop = 0; o.querySelector("#bigClose").focus();
+}
 function tbHtml(st){
   const sec = TB && TB.sections[st.heading]; if (!sec) return "";
   return `<div class="readbox nocopy"><h3 class="rd">${esc(st.heading)}</h3>${sec.map(p => typeof p === "string"
@@ -1021,7 +1052,7 @@ function readPanel(st){
     ${short
       ? `<p class="note">A shorter version of ${where}, in simpler English:</p>
     <div class="readbox">${st.read.map(p => `<p class="rd">${esc(p)}</p>`).join("")}</div>${readBtn("Read this to me")}`
-      : (tbHtml(st) || `<div class="readbox"><p class="rd">Read ${where}.</p></div>`)}</div>`;
+      : (pagesHtml(st) || tbHtml(st) || `<div class="readbox"><p class="rd">Read ${where}.</p></div>`)}</div>`;
 }
 function stopScreen(st){
   return `<div class="card"><p class="task">${st.read ? "Read and jot" : "Stop and jot"} · ${st.n} of ${STOPS.length}</p><h2 class="rd">${esc(st.title)}</h2>
@@ -1305,6 +1336,7 @@ function wire(){
     let n = ta.nextElementSibling; if (!n || !n.classList.contains("pastenote")) { n = document.createElement("p"); n.className = "pastenote"; n.setAttribute("role", "status"); ta.after(n); }
     n.textContent = "Pasting is off. Type it in your own words, or use Voice typing.";
   }));
+  S.querySelectorAll("[data-bigpage]").forEach(b => b.onclick = () => { if (steady()) openBigPage(b.dataset.bigpage); });
   S.querySelectorAll(".nocopy").forEach(el => ["copy", "cut", "contextmenu", "dragstart"].forEach(ev => el.addEventListener(ev, e => e.preventDefault())));
   S.querySelectorAll("[data-readel]").forEach(b => b.onclick = () => (b.previousElementSibling && b.previousElementSibling.matches(".readbox")) ? readEls([...b.previousElementSibling.querySelectorAll(".rd")]) : readEls([b.previousElementSibling && b.previousElementSibling.matches(".psg") ? b.previousElementSibling : b.parentElement.querySelector(".rd, p")]));
   S.querySelectorAll("[data-sayans]").forEach(b => b.onclick = () => speak(A.txt[b.dataset.sayans] || "Nothing written yet."));

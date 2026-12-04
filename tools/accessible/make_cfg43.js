@@ -3,6 +3,9 @@
 // and node tools/accessible/build_lesson_access.js 43
 const fs = require("fs"), path = require("path");
 const C = require(path.join(__dirname, "..", "content43.js"));
+/* Textbook page photos for each reading stop, in history/qin. They are on the page only until 31 December 2026
+   (the teacher's decision): delete the files, then run this and build_lesson_access.js 43. */
+const PAGES = { 1: ["textbook-p396.jpg"], 2: ["textbook-p396.jpg", "textbook-p397.jpg"], 3: ["textbook-p397.jpg"], 4: ["textbook-p424.jpg"] };
 const CFG = {
   id: C.id, title: C.title, key: "china43.access.v1",
   hub: C.id,
@@ -10,7 +13,9 @@ const CFG = {
   videos: {},
   srcQ: C.question,
   words: C.words.map(([w, m]) => [w.toLowerCase(), m]),
-  stops: C.reading.map(r => ({ n: r.n, title: r.title, heading: r.heading, page: r.page, ref: r.ref, read: r.read, qs: r.qs })),
+  stops: C.reading.map(r => ({ n: r.n, title: r.title, heading: r.heading, page: r.page, ref: r.ref, read: r.read, qs: r.qs,
+    pages: (PAGES[r.n] || []).filter(f => fs.existsSync(path.join(__dirname, "..", "..", "history", "qin", f))) })),
+  pagesCite: "From Oxford Big Ideas Geography | History 7: Australian Curriculum, pages 396 to 397, and Oxford Big Ideas Humanities 7: Victorian Curriculum, page 424 (Oxford University Press). For this class only.",
   extra: { label: "Going further (optional)", task: "Going further · optional extension", title: "Who told the story?", items: [C.further] },
   stems: C.stems,
   answerStems: C.answerStems,

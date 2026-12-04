@@ -274,7 +274,7 @@ SITE = [
             "For a student who works better on a device: two videos in four stops with sentence starters, the myth hunt, then three sources on whether the wall was a success, with starters for each rubric row. "
             "Read to me, voice typing, big buttons, zoom. Goes full screen.", None),
            ("&#128081;", "4.3 Qin Shi Huang: two views", "../qin/",
-            "Two paintings, two views of the first emperor: the booklet, the bump it up wall and the whole lesson online.", None),
+            "Two paintings, two views of the first emperor: the booklet and the bump it up wall.", None),
            ("&#127908;", "4.3 Debate: should we commemorate Qin Shi Huang?", "../debate/",
             "Everything for the debate in one place: the speaking order and timer, with a Batman demo, and the planner, "
             "evidence cards and rubric to print or edit.", None),
@@ -321,10 +321,9 @@ SITE = [
           ("&#128221;", "The booklet (Word)", "../../print/China-4.3-Qin-booklet.docx", "The same, to edit.", None),
           ("&#129529;", "Bump it up: two views", "bump-it-up.html",
            "Both paintings with tap-to-open notes, Foundation to Level 10 on origin, perspectives and reliability. "
-           "Levels 7 to 10 open with the teacher's password.", None),
-          ("&#128187;", "The whole lesson online", "accessible.html",
-           "For a student who works better on a device: the reading read aloud, questions with sentence starters, both sources, "
-           "and a check of what they included. Big buttons, voice typing, zoom.", None)]),
+           "Levels 7 to 10 open with the teacher's password.", None)]),
+        # The 4.3 whole lesson online (accessible.html) shows textbook pages until 31 December 2026, so it is
+        # not linked from any page: only students who were given its address reach it.
         ("Next lesson", None, [
           ("&#127908;", "Debate: should we commemorate Qin Shi Huang?", "../debate/",
            "The speaking order and timer, the planner, evidence cards and rubric.", None)]),
