@@ -4,8 +4,8 @@
 //   node build_lesson_access.js 31      (terracotta, 3.1)      node build_lesson_access.js 32   (great-wall, 3.2)
 const fs = require("fs"), path = require("path");
 const WHICH = process.argv[2];
-const FOLDERS = { "22": "fu-hao", "24": "three-ways", "31": "terracotta", "32": "great-wall" };
-if (!FOLDERS[WHICH]) throw new Error("usage: node build_lesson_access.js 22|24|31|32");
+const FOLDERS = { "22": "fu-hao", "24": "three-ways", "31": "terracotta", "32": "great-wall", "43": "qin" };
+if (!FOLDERS[WHICH]) throw new Error("usage: node build_lesson_access.js 22|24|31|32|43");
 const SRC = "C:/Tau/Year-7-Humanities-Pages/history/cai-lun/accessible.html";
 const OUT = "C:/Tau/Year-7-Humanities-Pages/history/" + FOLDERS[WHICH] + "/accessible.html";
 const cfg = fs.readFileSync(path.join(__dirname, "cfg" + WHICH + ".js"), "utf8");

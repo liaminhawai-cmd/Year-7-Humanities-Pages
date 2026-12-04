@@ -273,6 +273,8 @@ SITE = [
            ("&#128187;", "3.2 The Great Wall: the whole lesson online", "../great-wall/accessible.html",
             "For a student who works better on a device: two videos in four stops with sentence starters, the myth hunt, then three sources on whether the wall was a success, with starters for each rubric row. "
             "Read to me, voice typing, big buttons, zoom. Goes full screen.", None),
+           ("&#128081;", "4.3 Qin Shi Huang: two views", "../qin/",
+            "Two paintings, two views of the first emperor: the booklet, the bump it up wall and the whole lesson online.", None),
            ("&#127908;", "4.3 Debate: should we commemorate Qin Shi Huang?", "../debate/",
             "Everything for the debate in one place: the speaking order and timer, with a Batman demo, and the planner, "
             "evidence cards and rubric to print or edit.", None),
@@ -304,6 +306,29 @@ SITE = [
            "booklet does not record the artist, the date or the collection that holds it; see "
            "<a href=\"SOURCE-NOTICE.md\">the source notice</a>.<br><br>"
            "<b>Draft.</b> Written and levelled against the real rubric, but not yet taught."),
+
+ dict(path="history/qin/index.html", cls="history", depth=2, kicker="History &middot; Ancient China 4.3",
+      title="Qin Shi Huang: two views",
+      intro="Two paintings show the first emperor very differently. Read the textbook, then compare the sources: "
+            "whose view does each show, and how far can we trust it?",
+      back=("../china/", "Ancient China"),
+      sections=[
+        ("The lesson", None, [
+          ("&#128218;", "Vocab hub 4.3", "../china/vocab-hub.html#4.3",
+           "Start here, on laptops: build each 4.3 word from its parts, then use it.", None),
+          ("&#128424;", "The booklet (PDF)", "../../print/China-4.3-Qin-booklet.pdf",
+           "4 A4 pages, double-sided: questions on textbook pages 396 to 397, the two sources with notes, and the comparison with the rubric.", None),
+          ("&#128221;", "The booklet (Word)", "../../print/China-4.3-Qin-booklet.docx", "The same, to edit.", None),
+          ("&#129529;", "Bump it up: two views", "bump-it-up.html",
+           "Both paintings with tap-to-open notes, Foundation to Level 10 on origin, perspectives and reliability. "
+           "Levels 7 to 10 open with the teacher's password.", None),
+          ("&#128187;", "The whole lesson online", "accessible.html",
+           "For a student who works better on a device: the reading read aloud, questions with sentence starters, both sources, "
+           "and a check of what they included. Big buttons, voice typing, zoom.", None)]),
+        ("Next lesson", None, [
+          ("&#127908;", "Debate: should we commemorate Qin Shi Huang?", "../debate/",
+           "The speaking order and timer, the planner, evidence cards and rubric.", None)]),
+      ]),
 
  dict(path="history/debate/index.html", cls="history", depth=2, kicker="History &middot; Ancient China 4.3",
       title="Debate: should we commemorate Qin Shi Huang?",

@@ -941,6 +941,7 @@ const WORDS = CFG.words;
   const s = document.createElement("style");
   s.textContent = CRITERIA.map(c => ".g-" + c.key + " .big{border-color:" + c.ink + ";border-style:" + (c.underline === "dotted" ? "dotted" : c.underline === "dashed" ? "dashed" : "solid") + (c.underline === "double" ? ";border-width:5px" : "") + "}.g-" + c.key + " .lab{color:" + c.ink + "}").join("")
     + ".g-answer .big{border-color:#555}.g-answer .lab{color:#333}"
+    + ".readbox{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 16px;font-size:1.08em;line-height:1.6}"
     + ".facts,.parts{margin:8px 0 0;padding-left:1.3em}.facts li{margin:0 0 8px;list-style:none;padding:0}.plain{font-style:italic;color:#333;margin:2px 0 10px 12px;border-left:4px solid #bbb;padding-left:10px}"
     + ".psg{border-left:6px solid #176b87;background:#fff;border-radius:8px;padding:8px 14px;margin:8px 0}.src{max-width:100%;height:auto;border-radius:10px}img.tall{max-height:70vh;width:auto}.lnk{display:inline-block;margin-top:6px}.bandrow{margin:0 0 18px}";
   document.head.appendChild(s);
@@ -1072,7 +1073,7 @@ function startMic(key){
 
 /* ---------- the pages ---------- */
 const STEPS = [{ id:"start", label:"Start" }]
-  .concat(STOPS.map(st => ({ id:"stop", n:st.n, label:"Stop " + st.n })))
+  .concat(STOPS.map(st => ({ id:"stop", n:st.n, label:(st.read ? "Read " : "Stop ") + st.n })))
   .concat(EXTRA ? [{ id:"extra", label:EXTRA.label }] : [])
   .concat([{ id:"source", label:"Source analysis" }, { id:"check", label:"Check it" }, { id:"hand", label:"Hand in" }]);
 const qDone = q => q.a ? !!A.chk[q.id] : wc(A.txt[q.id]) >= q.min;
@@ -1201,9 +1202,14 @@ function qBox(q){
       ${q.a ? `<div class="key rd"><b>Model answer</b>\n${esc(q.a)}</div>` : `<p class="note">No model answer here: your group's reading decides. Mark yourself against it.</p>`}
       <div class="selfm" role="group" aria-label="My marks"><b>My marks:</b> ${Array.from({ length:q.m + 1 }, (_, v) => `<button type="button" class="big" data-mk="${q.id}" data-v="${v}" aria-pressed="${A.mk[q.id] === v}">${v}</button>`).join("")}</div></div></div>`;
 }
+/* a reading stop: the textbook section to read, and a plain retelling that can be read aloud */
+function readPanel(st){
+  return `<div><p class="note rd">Read "${esc(st.heading)}" in your textbook, page ${st.page}. Or read this short version:</p>
+    <div class="readbox">${st.read.map(p => `<p class="rd">${esc(p)}</p>`).join("")}</div>${readBtn("Read this to me")}</div>`;
+}
 function stopScreen(st){
-  return `<div class="card"><p class="task">Stop and jot · ${st.n} of ${STOPS.length}</p><h2 class="rd">${esc(st.title)}</h2>
-    <div class="two">${vid(st.from, "Watch from " + st.from + " to " + st.at + ". Pause the video at " + st.at + ", then jot your answers.", st.v)}
+  return `<div class="card"><p class="task">${st.read ? "Read and jot" : "Stop and jot"} · ${st.n} of ${STOPS.length}</p><h2 class="rd">${esc(st.title)}</h2>
+    <div class="two">${st.read ? readPanel(st) : vid(st.from, "Watch from " + st.from + " to " + st.at + ". Pause the video at " + st.at + ", then jot your answers.", st.v)}
     <div>${st.qs.map(qBox).join("")}</div></div></div>`;
 }
 function extraScreen(){
@@ -1440,7 +1446,7 @@ function wire(){
   const S = $("screen");
   const nm = $("nm"); if (nm) nm.addEventListener("input", () => { A.name = nm.value; save(); });
   S.querySelectorAll("textarea[data-key]").forEach(ta => ta.addEventListener("input", () => { A.txt[ta.dataset.key] = ta.value; save(); noteFor(ta.dataset.key); drawStrip(); }));
-  S.querySelectorAll("[data-readel]").forEach(b => b.onclick = () => readEls([b.previousElementSibling && b.previousElementSibling.matches(".psg") ? b.previousElementSibling : b.parentElement.querySelector(".rd, p")]));
+  S.querySelectorAll("[data-readel]").forEach(b => b.onclick = () => (b.previousElementSibling && b.previousElementSibling.matches(".readbox")) ? readEls([...b.previousElementSibling.querySelectorAll(".rd")]) : readEls([b.previousElementSibling && b.previousElementSibling.matches(".psg") ? b.previousElementSibling : b.parentElement.querySelector(".rd, p")]));
   S.querySelectorAll("[data-sayans]").forEach(b => b.onclick = () => speak(A.txt[b.dataset.sayans] || "Nothing written yet."));
   S.querySelectorAll("[data-mic]").forEach(b => {
     b.addEventListener("pointerdown", e => e.preventDefault());
