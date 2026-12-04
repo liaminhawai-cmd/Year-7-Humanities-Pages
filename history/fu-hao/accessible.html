@@ -599,6 +599,7 @@ const WORDS = CFG.words;
   s.textContent = CRITERIA.map(c => ".g-" + c.key + " .big{border-color:" + c.ink + ";border-style:" + (c.underline === "dotted" ? "dotted" : c.underline === "dashed" ? "dashed" : "solid") + (c.underline === "double" ? ";border-width:5px" : "") + "}.g-" + c.key + " .lab{color:" + c.ink + "}").join("")
     + ".g-answer .big{border-color:#555}.g-answer .lab{color:#333}"
     + "main:has(.hubcard){padding:0;overflow:hidden}.wrap:has(.hubcard){max-width:none;height:100%;zoom:1}.card.hubcard{display:flex;flex-direction:column;padding:0;overflow:hidden;height:100%;min-height:360px;border:0;border-radius:0}.hubframe{flex:1 1 auto;width:100%;height:100%;border:0;background:#fff}"
+    + ".qa .q p,.key{-webkit-user-select:none;user-select:none}"
     + ".nocopy{-webkit-user-select:none;user-select:none}.tbsrc{border-left:6px solid #176b87;padding:2px 12px;margin:8px 0}.tbsrc ul{margin:4px 0;padding-left:1.2em}.pastenote{color:#8a1c1c;font-weight:700;margin:4px 0}"
     + "main:has(.bumpcard){padding:0;overflow:hidden}.wrap:has(.bumpcard){max-width:none;height:100%;zoom:1}.card.bumpcard{display:flex;flex-direction:column;height:100%;min-height:360px;border:0;border-radius:0;padding:8px 12px}.bumpcard>.task{margin:0 0 4px}.bswap{margin:0 0 8px;align-items:center}.bswap .task{margin:0 12px 0 0}.bpane{flex:1 1 auto;min-height:0}.bpane[hidden]{display:none}.wallframe{width:100%;height:100%;border:0;border-radius:10px;background:#111}.anspane{overflow:auto;max-width:980px;width:100%;margin:0 auto}.anspane textarea{min-height:200px}"
     + ".wrap:has(.tbwide){max-width:1760px}.tbwide .two{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}.tbsay{margin:0 0 8px}.tbtext{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}"
@@ -1300,11 +1301,19 @@ function wire(){
   const nm = $("nm"); if (nm) nm.addEventListener("input", () => { A.name = nm.value; save(); });
   S.querySelectorAll("textarea[data-key]").forEach(ta => ta.addEventListener("input", () => { A.txt[ta.dataset.key] = ta.value; save(); noteFor(ta.dataset.key); drawStrip(); }));
   /* answers are typed or spoken, not pasted; the report counts tries */
-  S.querySelectorAll("textarea[data-key]").forEach(ta => ta.addEventListener("paste", e => {
-    e.preventDefault(); A.pastes = (A.pastes || 0) + 1; save();
-    let n = ta.nextElementSibling; if (!n || !n.classList.contains("pastenote")) { n = document.createElement("p"); n.className = "pastenote"; n.setAttribute("role", "status"); ta.after(n); }
-    n.textContent = "Pasting is off. Type it in your own words, or use Voice typing.";
-  }));
+  /* answers are typed or spoken: no paste, and no dragging words in from the page (drag was the way round the
+     paste block, from the checklist wording into "add it"). The report counts tries. */
+  S.querySelectorAll("textarea[data-key]").forEach(ta => {
+    const refuse = e => {
+      e.preventDefault(); A.pastes = (A.pastes || 0) + 1; save();
+      let n = ta.nextElementSibling; if (!n || !n.classList.contains("pastenote")) { n = document.createElement("p"); n.className = "pastenote"; n.setAttribute("role", "status"); ta.after(n); }
+      n.textContent = "Pasting and dragging words in are off. Type it in your own words, or use Voice typing.";
+    };
+    ta.addEventListener("paste", refuse);
+    ta.addEventListener("drop", refuse);
+    ta.addEventListener("dragover", e => { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = "none"; });
+    ta.addEventListener("beforeinput", e => { if (/^insertFrom(Paste|Drop|Yank|PasteAsQuotation)/.test(e.inputType || "")) refuse(e); });
+  });
   S.querySelectorAll("[data-readtb]").forEach(b => b.onclick = () => { if (!steady()) return; if (reading) stopReading(); else readEls([...S.querySelectorAll(".tbtext .rd")]); });
   S.querySelectorAll("[data-bigpage]").forEach(b => b.onclick = () => { if (steady()) openBigPage(b.dataset.bigpage); });
   S.querySelectorAll(".nocopy").forEach(el => ["copy", "cut", "contextmenu", "dragstart"].forEach(ev => el.addEventListener(ev, e => e.preventDefault())));
