@@ -865,7 +865,7 @@ function qBox(q){
 }
 /* a reading stop: the textbook section to read, and a plain retelling that can be read aloud */
 function readPanel(st){
-  return `<div><p class="note rd">Read "${esc(st.heading)}" in your textbook, page ${st.page}. Or read this short version:</p>
+  return `<div><p class="note rd">Read ${st.ref ? esc(st.ref) + " in your textbook" : "\"" + esc(st.heading) + "\" in your textbook, page " + st.page}. Or read this short version:</p>
     <div class="readbox">${st.read.map(p => `<p class="rd">${esc(p)}</p>`).join("")}</div>${readBtn("Read this to me")}</div>`;
 }
 function stopScreen(st){

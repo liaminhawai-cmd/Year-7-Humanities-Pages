@@ -6,11 +6,11 @@ const C = require(path.join(__dirname, "..", "content43.js"));
 const CFG = {
   id: C.id, title: C.title, key: "china43.access.v1",
   hub: C.id,
-  intro: "Read three parts of your textbook, or the short versions here, and jot at each part. Then compare two paintings of Qin Shi Huang and decide how far you can trust each one.",
+  intro: "Read four parts of your textbook, or the short versions here, and jot at each part. Then compare two paintings of Qin Shi Huang and decide how far you can trust each one.",
   videos: {},
   srcQ: C.question,
   words: C.words.map(([w, m]) => [w.toLowerCase(), m]),
-  stops: C.reading.map(r => ({ n: r.n, title: r.title, heading: r.heading, page: r.page, read: r.read, qs: r.qs })),
+  stops: C.reading.map(r => ({ n: r.n, title: r.title, heading: r.heading, page: r.page, ref: r.ref, read: r.read, qs: r.qs })),
   extra: { label: "Going further", task: "Going further", title: "Who told the story?", items: [C.further] },
   stems: C.stems,
   answerStems: C.answerStems,

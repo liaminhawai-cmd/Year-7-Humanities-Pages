@@ -19,7 +19,7 @@
 module.exports = {
   id: "4.3", title: "Qin Shi Huang: two views", password: "legalism",
   question: "How do Sources A and B show Qin Shi Huang differently, and how far can we trust each one?",
-  textbook: "Oxford Big Ideas 7, pages 396 to 397",
+  textbook: "Oxford Big Ideas 7 (Geography | History), pages 396 to 397, and Oxford Big Ideas Humanities 7 (Victorian Curriculum), page 424",
 
   /* The China vocab hub's 4.3 words, word for word (history/daily-life/vocab-data.js). */
   words: [
@@ -64,7 +64,19 @@ module.exports = {
         { id: "3a", kind: "link", m: 2, min: 8, q: "Why did Qin Shi Huang ban Confucius's teachings and burn books?", stems: ["He believed that ", "He wanted to "],
           a: "1 mark: he believed knowledge of the past and free thinking were dangerous.\n2 marks: links it: he wanted to stop people questioning him or rebelling, by controlling what they could read and think. [Qin Shi Huang's iron rule]" },
         { id: "3b", kind: "link", m: 2, min: 8, q: "Why did he become afraid near the end of his life?", stems: ["People ", "So he ", "He also "],
-          a: "1 mark: his harsh rule, heavy taxes and forced labour angered people.\n2 marks: links it: he feared he would be killed, so he became isolated and searched for a way to live forever. [Qin Shi Huang's iron rule]" }] }],
+          a: "1 mark: his harsh rule, heavy taxes and forced labour angered people.\n2 marks: links it: he feared he would be killed, so he became isolated and searched for a way to live forever. [Qin Shi Huang's iron rule]" }] },
+    { n: 4, title: "Why the Qin mattered", page: 424, heading: "The Qin Dynasty (221–206 BCE)",
+      ref: "Humanities 7 (Victorian Curriculum), page 424: \"The Qin Dynasty\" and \"The Han Dynasty\"",
+      read: ["The Qin Dynasty only lasted from 221 to 206 BCE, about 15 years.",
+             "It set up a strong central government, and one system of weights, measures, money and writing. It built roads and canals that helped trade between the provinces.",
+             "Your textbook says these reforms lasted long after the Qin fell.",
+             "In 202 BCE Liu Bang, a rebel leader, became the first emperor of the Han dynasty.",
+             "Your textbook says his fairness and his reforms eased much of the suffering and fear the Qin had caused. He also gave jobs to people for their talent and skill, not for who their parents were."],
+      qs: [
+        { id: "4a", kind: "link", m: 2, min: 8, q: "The Qin Dynasty lasted only about 15 years. Why is it still significant?", stems: ["Its reforms ", "These lasted ", "This means "],
+          a: "1 mark: names a lasting reform: strong central government; one system of weights and measures, money and writing; roads and canals.\n2 marks: links it to long-term significance: these changes lasted long after the Qin fell, so the Qin shaped China for a long time. [The Qin Dynasty, page 424]" },
+        { id: "4b", kind: "link", m: 2, min: 8, q: "How did the first Han emperor treat people differently from the Qin?", stems: ["The first Han emperor ", "The Qin had ", "This was different because "],
+          a: "1 mark: his fairness and reforms eased the suffering and fear the Qin had caused.\n2 marks: sets it against the Qin: he gave jobs for talent and skill (merit), while the Qin ruled by fear, harsh laws and forced labour. [The Han Dynasty, page 424]" }] }],
   /* Going further: the bridge to the sources' accuracy. */
   further: { id: "f", kind: "weigh", m: 3, min: 12,
     q: "The textbook says about 460 scholars were buried alive. The story was first written down more than 100 years later by Sima Qian, a historian of the Han dynasty, which replaced the Qin. Why might a Han historian tell the worst version of Qin Shi Huang?",

@@ -216,7 +216,7 @@ const CFG = {
  "title": "Qin Shi Huang: two views",
  "key": "china43.access.v1",
  "hub": "4.3",
- "intro": "Read three parts of your textbook, or the short versions here, and jot at each part. Then compare two paintings of Qin Shi Huang and decide how far you can trust each one.",
+ "intro": "Read four parts of your textbook, or the short versions here, and jot at each part. Then compare two paintings of Qin Shi Huang and decide how far you can trust each one.",
  "videos": {},
  "srcQ": "How do Sources A and B show Qin Shi Huang differently, and how far can we trust each one?",
  "words": [
@@ -365,6 +365,48 @@ const CFG = {
       "He also "
      ],
      "a": "1 mark: his harsh rule, heavy taxes and forced labour angered people.\n2 marks: links it: he feared he would be killed, so he became isolated and searched for a way to live forever. [Qin Shi Huang's iron rule]"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Why the Qin mattered",
+   "heading": "The Qin Dynasty (221–206 BCE)",
+   "page": 424,
+   "ref": "Humanities 7 (Victorian Curriculum), page 424: \"The Qin Dynasty\" and \"The Han Dynasty\"",
+   "read": [
+    "The Qin Dynasty only lasted from 221 to 206 BCE, about 15 years.",
+    "It set up a strong central government, and one system of weights, measures, money and writing. It built roads and canals that helped trade between the provinces.",
+    "Your textbook says these reforms lasted long after the Qin fell.",
+    "In 202 BCE Liu Bang, a rebel leader, became the first emperor of the Han dynasty.",
+    "Your textbook says his fairness and his reforms eased much of the suffering and fear the Qin had caused. He also gave jobs to people for their talent and skill, not for who their parents were."
+   ],
+   "qs": [
+    {
+     "id": "4a",
+     "kind": "link",
+     "m": 2,
+     "min": 8,
+     "q": "The Qin Dynasty lasted only about 15 years. Why is it still significant?",
+     "stems": [
+      "Its reforms ",
+      "These lasted ",
+      "This means "
+     ],
+     "a": "1 mark: names a lasting reform: strong central government; one system of weights and measures, money and writing; roads and canals.\n2 marks: links it to long-term significance: these changes lasted long after the Qin fell, so the Qin shaped China for a long time. [The Qin Dynasty, page 424]"
+    },
+    {
+     "id": "4b",
+     "kind": "link",
+     "m": 2,
+     "min": 8,
+     "q": "How did the first Han emperor treat people differently from the Qin?",
+     "stems": [
+      "The first Han emperor ",
+      "The Qin had ",
+      "This was different because "
+     ],
+     "a": "1 mark: his fairness and reforms eased the suffering and fear the Qin had caused.\n2 marks: sets it against the Qin: he gave jobs for talent and skill (merit), while the Qin ruled by fear, harsh laws and forced labour. [The Han Dynasty, page 424]"
     }
    ]
   }
@@ -841,7 +883,7 @@ function qBox(q){
 }
 /* a reading stop: the textbook section to read, and a plain retelling that can be read aloud */
 function readPanel(st){
-  return `<div><p class="note rd">Read "${esc(st.heading)}" in your textbook, page ${st.page}. Or read this short version:</p>
+  return `<div><p class="note rd">Read ${st.ref ? esc(st.ref) + " in your textbook" : "\"" + esc(st.heading) + "\" in your textbook, page " + st.page}. Or read this short version:</p>
     <div class="readbox">${st.read.map(p => `<p class="rd">${esc(p)}</p>`).join("")}</div>${readBtn("Read this to me")}</div>`;
 }
 function stopScreen(st){
