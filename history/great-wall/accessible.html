@@ -320,6 +320,7 @@ const WORDS = CFG.words;
     + "main:has(.hubcard){padding:0;overflow:hidden}.wrap:has(.hubcard){max-width:none;height:100%;zoom:1}.card.hubcard{display:flex;flex-direction:column;padding:0;overflow:hidden;height:100%;min-height:360px;border:0;border-radius:0}.hubframe{flex:1 1 auto;width:100%;height:100%;border:0;background:#fff}"
     + ".nocopy{-webkit-user-select:none;user-select:none}.tbsrc{border-left:6px solid #176b87;padding:2px 12px;margin:8px 0}.tbsrc ul{margin:4px 0;padding-left:1.2em}.pastenote{color:#8a1c1c;font-weight:700;margin:4px 0}"
     + "main:has(.bumpcard){padding:0;overflow:hidden}.wrap:has(.bumpcard){max-width:none;height:100%;zoom:1}.card.bumpcard{display:flex;flex-direction:column;height:100%;min-height:360px;border:0;border-radius:0;padding:8px 12px}.bumpcard>.task{margin:0 0 4px}.bswap{margin:0 0 8px;align-items:center}.bswap .task{margin:0 12px 0 0}.bpane{flex:1 1 auto;min-height:0}.bpane[hidden]{display:none}.wallframe{width:100%;height:100%;border:0;border-radius:10px;background:#111}.anspane{overflow:auto;max-width:980px;width:100%;margin:0 auto}.anspane textarea{min-height:200px}"
+    + ".wrap:has(.tbwide){max-width:1760px}.tbwide .two{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}.tbsay{margin:0 0 8px}.tbtext{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}"
     + ".tbpages{display:flex;flex-direction:column;gap:10px}.tbpage{padding:0;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:zoom-in;overflow:hidden}.tbpage img{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none}.bigpage{position:fixed;inset:0;z-index:60;background:rgba(20,20,20,.92);overflow:auto;text-align:center;padding:0 0 24px}.bigpage[hidden]{display:none}.bigbar{position:sticky;top:0;padding:10px;text-align:right}.bigpage img{width:min(96vw,1150px);height:auto;background:#fff;border-radius:6px}"
     + ".readbox{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 16px;font-size:1.08em;line-height:1.6}"
     + ".facts,.parts{margin:8px 0 0;padding-left:1.3em}.facts li{margin:0 0 8px;list-style:none;padding:0}.plain{font-style:italic;color:#333;margin:2px 0 10px 12px;border-left:4px solid #bbb;padding-left:10px}"
@@ -705,7 +706,8 @@ let TB = null;
 })();
 function pagesHtml(st){
   if (!st.pages || !st.pages.length) return "";
-  return `<div class="tbpages nocopy">${st.pages.map(f => { const n = (f.match(/p(\d+)/) || [])[1] || "";
+  const words = st.tbRead && st.tbRead.length ? `${TTS ? `<button type="button" class="big tbsay" data-readtb="1">🔊 Read the textbook to me</button>` : ""}<div class="tbtext" aria-label="The words on the textbook page">${st.tbRead.map(p => `<p class="rd">${esc(p)}</p>`).join("")}</div>` : "";
+  return words + `<div class="tbpages nocopy">${st.pages.map(f => { const n = (f.match(/p(\d+)/) || [])[1] || "";
       return `<button type="button" class="tbpage" data-bigpage="${esc(f)}" aria-label="Open textbook page ${n} big"><img src="${esc(f)}" alt="Textbook page ${n}" draggable="false"></button>`; }).join("")}</div>
     <p class="note">Tap a page to open it big.</p>${CFG.pagesCite ? `<p class="cap">${esc(CFG.pagesCite)}</p>` : ""}`;
 }
@@ -741,7 +743,7 @@ function readPanel(st){
       : (pagesHtml(st) || tbHtml(st) || `<div class="readbox"><p class="rd">Read ${where}.</p></div>`)}</div>`;
 }
 function stopScreen(st){
-  return `<div class="card"><p class="task">${st.read ? "Read and jot" : "Stop and jot"} · ${st.n} of ${STOPS.length}</p><h2 class="rd">${esc(st.title)}</h2>
+  return `<div class="card${st.pages && st.pages.length && A.rv !== "short" ? " tbwide" : ""}"><p class="task">${st.read ? "Read and jot" : "Stop and jot"} · ${st.n} of ${STOPS.length}</p><h2 class="rd">${esc(st.title)}</h2>
     <div class="two">${st.read ? readPanel(st) : vid(st.from, "Watch from " + st.from + " to " + st.at + ". Pause the video at " + st.at + ", then jot your answers.", st.v)}
     <div>${st.qs.map(qBox).join("")}</div></div></div>`;
 }
@@ -1022,6 +1024,7 @@ function wire(){
     let n = ta.nextElementSibling; if (!n || !n.classList.contains("pastenote")) { n = document.createElement("p"); n.className = "pastenote"; n.setAttribute("role", "status"); ta.after(n); }
     n.textContent = "Pasting is off. Type it in your own words, or use Voice typing.";
   }));
+  S.querySelectorAll("[data-readtb]").forEach(b => b.onclick = () => { if (!steady()) return; if (reading) stopReading(); else readEls([...S.querySelectorAll(".tbtext .rd")]); });
   S.querySelectorAll("[data-bigpage]").forEach(b => b.onclick = () => { if (steady()) openBigPage(b.dataset.bigpage); });
   S.querySelectorAll(".nocopy").forEach(el => ["copy", "cut", "contextmenu", "dragstart"].forEach(ev => el.addEventListener(ev, e => e.preventDefault())));
   S.querySelectorAll("[data-readel]").forEach(b => b.onclick = () => (b.previousElementSibling && b.previousElementSibling.matches(".readbox")) ? readEls([...b.previousElementSibling.querySelectorAll(".rd")]) : readEls([b.previousElementSibling && b.previousElementSibling.matches(".psg") ? b.previousElementSibling : b.parentElement.querySelector(".rd, p")]));

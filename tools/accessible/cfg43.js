@@ -77,6 +77,11 @@ const CFG = {
    ],
    "pages": [
     "textbook-p396.jpg"
+   ],
+   "tbRead": [
+    "Early life",
+    "As a child, Qin Shi Huang was known as Ying Zheng. He was born in the state of Qin in north-western China in 259 BCE. At the age of 13 he was formally declared the king of Qin, which at the time was the most powerful of all the Chinese states. As a child, Zheng ruled Qin with the help of a regent (a person who acts as head of state if the true ruler is too young, too ill or missing).",
+    "In 238 BCE, at the age of 21, Zheng took power in his own right. During the Warring States period, Zheng used the military strategy and force of his generals and troops, along with espionage and bribery, to ultimately overpower all the other six kingdoms. By the time he had taken control and united these states in 221 BCE, he was 38 years old. The victory unified a country that had been divided by wars between rival kingdoms for 260 years and created a unified empire. In the same year, Ying Zheng declared himself China’s first emperor and changed his name to ‘Qin Shi Huang’, meaning ‘first magnificent god of the Qin’."
    ]
   },
   {
@@ -120,6 +125,12 @@ const CFG = {
    "pages": [
     "textbook-p396.jpg",
     "textbook-p397.jpg"
+   ],
+   "tbRead": [
+    "The empire's new government",
+    "To strengthen his hold over his new empire, Qin Shi Huang divided the conquered states into 36 prefectures (administrative divisions), each with a governor in charge who answered to him. He forced the nobles who had ruled over the states to live near him at the capital, Xianyang. There he could watch over and control them.",
+    "Qin Shi Huang did much to organise, unify and protect the new empire. He was an autocrat (ruler with total power) but a very clever manager. Before Qin Shi Huang, each state had its own code of laws. Qin Shi Huang set up one code for all of China. He also built good roads connecting the provinces to his capital. The code of laws and system of roads helped to keep the empire united. He also planned and began work building the Great Wall of China.",
+    "Qin Shi Huang’s key achievements. Introduced a common currency, common weights and measures, and a common language throughout China (based on the same 3000 characters). Built grand public buildings and palaces. Made significant progress on the planning and construction of the Great Wall of China. Built a network of canals and bridges to connect the provinces. Ordered carts to be built with the same wheel axle width in order to make travelling on roads within the empire easier."
    ]
   },
   {
@@ -164,6 +175,13 @@ const CFG = {
    ],
    "pages": [
     "textbook-p397.jpg"
+   ],
+   "tbRead": [
+    "Qin Shi Huang's iron rule",
+    "Despite his many positive achievements, Qin Shi Huang was also a very fierce leader who was feared by his people. He took steps to prevent rebellion in his empire. Believing that knowledge about the past was dangerous, as were ideas that encouraged free and independent thinking, he banned the teachings of Confucius. He ordered books and writing that did not support his ideas to be burned. Scholars found reading the works of Confucius were killed or enslaved. About 460 scholars were buried alive for the crime of owning banned books.",
+    "Qin Shi Huang also taxed the people heavily and forced them to serve in the army and work on his projects.",
+    "Such behaviours eventually angered his people. Qin Shi Huang began to fear he would be killed. Perhaps because of this, he became more isolated and more obsessed with his death. He began to drink substances that he hoped would give him eternal life, such as mercury, which we now know is poisonous.",
+    "He died while on a journey during a hot summer in 210 BCE. He was buried in an elaborate tomb, prepared for him during his life. He was ‘protected’ by an army of over 7000 life-size terracotta soldiers, horses and chariots."
    ]
   },
   {
@@ -209,6 +227,14 @@ const CFG = {
    ],
    "pages": [
     "textbook-p424.jpg"
+   ],
+   "tbRead": [
+    "The Qin Dynasty (221–206 BCE)",
+    "Ying Zheng, ruler of the state of Qin, defeated the last of the six other states in 221 BCE. He declared himself the first emperor of a unified China. To mark the occasion, he changed his name to ‘Qin Shi Huang’, which meant ‘first magnificent god of the Qin’. (See Significant individual in this chapter.)",
+    "Although the Qin Dynasty did not last for as long as many other Chinese dynasties, it is significant because of the many long-lasting reforms it introduced, such as a strong centralised government, the standardisation of weights and measures, and a unified monetary system. It also standardised the Chinese script, and developed an extensive network of roads and canals, which improved trade between the provinces.",
+    "The Han Dynasty (206 BCE–220 CE)",
+    "The Han Dynasty was one of China’s longest ruling dynasties, lasting for four centuries. It was broken only by a brief takeover by the Xin Dynasty between 8 and 25 CE. It began when a rebel army, led by the popular but poor peasant Liu Bang, overthrew the remains of the Qin Dynasty.",
+    "Liu Bang became the first Han emperor, renamed Gao Zu. His sense of fairness and his reforms eased much of the suffering and fear the Qin had imposed on the people. He set up an academy for examinations where those who studied could become eligible for appointment to positions in society based on merit (talent and skill) rather than who their parents were. In fact, the centralised and efficient state created in China under the Han Dynasty provided a model for China for the next 2000 years. It saw a new emphasis placed on reward for effort. Social status became linked to learning."
    ]
   }
  ],
