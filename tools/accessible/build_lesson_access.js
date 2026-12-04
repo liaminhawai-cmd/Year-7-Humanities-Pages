@@ -45,6 +45,9 @@ const extra = `
   header.top{width:100%;max-width:100%}
   header.top>.strip{flex:0 0 100%;max-width:100%;min-width:0;width:100%}
   .bottom{flex-wrap:wrap}
+  /* up to 12 steps (4.3) on one row at 1366 wide, so the wall and the word builder keep their height */
+  .strip{gap:5px}
+  .strip button{padding:2px 7px;font-size:15px}
 `;
 const head = s.slice(0, s.indexOf("<style>"))
   .replace(/<title>[^<]*<\/title>/, "<title>" + ID + " " + TITLE + ": the whole lesson online</title>")

@@ -182,6 +182,9 @@
   header.top{width:100%;max-width:100%}
   header.top>.strip{flex:0 0 100%;max-width:100%;min-width:0;width:100%}
   .bottom{flex-wrap:wrap}
+  /* up to 12 steps (4.3) on one row at 1366 wide, so the wall and the word builder keep their height */
+  .strip{gap:5px}
+  .strip button{padding:2px 7px;font-size:15px}
 </style>
 </head>
 <body>
@@ -316,6 +319,7 @@ const WORDS = CFG.words;
     + ".g-answer .big{border-color:#555}.g-answer .lab{color:#333}"
     + "main:has(.hubcard){padding:0;overflow:hidden}.wrap:has(.hubcard){max-width:none;height:100%;zoom:1}.card.hubcard{display:flex;flex-direction:column;padding:0;overflow:hidden;height:100%;min-height:360px;border:0;border-radius:0}.hubframe{flex:1 1 auto;width:100%;height:100%;border:0;background:#fff}"
     + ".nocopy{-webkit-user-select:none;user-select:none}.tbsrc{border-left:6px solid #176b87;padding:2px 12px;margin:8px 0}.tbsrc ul{margin:4px 0;padding-left:1.2em}.pastenote{color:#8a1c1c;font-weight:700;margin:4px 0}"
+    + "main:has(.bumpcard){padding:0;overflow:hidden}.wrap:has(.bumpcard){max-width:none;height:100%;zoom:1}.card.bumpcard{display:flex;flex-direction:column;height:100%;min-height:360px;border:0;border-radius:0;padding:8px 12px}.bumpcard>.task{margin:0 0 4px}.bswap{margin:0 0 8px;align-items:center}.bswap .task{margin:0 12px 0 0}.bpane{flex:1 1 auto;min-height:0}.bpane[hidden]{display:none}.wallframe{width:100%;height:100%;border:0;border-radius:10px;background:#111}.anspane{overflow:auto;max-width:980px;width:100%;margin:0 auto}.anspane textarea{min-height:200px}"
     + ".readbox{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 16px;font-size:1.08em;line-height:1.6}"
     + ".facts,.parts{margin:8px 0 0;padding-left:1.3em}.facts li{margin:0 0 8px;list-style:none;padding:0}.plain{font-style:italic;color:#333;margin:2px 0 10px 12px;border-left:4px solid #bbb;padding-left:10px}"
     + ".psg{border-left:6px solid #176b87;background:#fff;border-radius:8px;padding:8px 14px;margin:8px 0}.src{max-width:100%;height:auto;border-radius:10px}img.tall{max-height:70vh;width:auto}.lnk{display:inline-block;margin-top:6px}.bandrow{margin:0 0 18px}";
@@ -544,7 +548,7 @@ function startMic(key){
 const STEPS = [{ id:"start", label:"Start" }].concat(CFG.hub ? [{ id:"hub", label:"Word builder" }] : [])
   .concat(STOPS.map(st => ({ id:"stop", n:st.n, label:(st.read ? "Read " : "Stop ") + st.n })))
   .concat(EXTRA ? [{ id:"extra", label:EXTRA.label }] : [])
-  .concat([{ id:"source", label:"Source analysis" }, { id:"check", label:"Check it" }, { id:"hand", label:"Hand in" }]);
+  .concat([{ id:"source", label:"Source analysis" }, { id:"bump", label:"Bump it up" }, { id:"check", label:"Check it" }, { id:"bump2", label:"Levels 7 to 10" }, { id:"hand", label:"Hand in" }]);
 const qDone = q => q.a ? !!A.chk[q.id] : wc(A.txt[q.id]) >= q.min;
 const jotDone = () => ALLQ.filter(qDone).length;
 function stepDone(s){
@@ -552,6 +556,8 @@ function stepDone(s){
   if (s.id === "extra") return EXTRA_ITEMS.every(qDone);
   if (s.id === "source") return A.sa.phase === "check" || wc(A.txt.para) >= 30;
   if (s.id === "check") return !!A.sa.done;
+  if (s.id === "bump") return A.sa.phase === "check";
+  if (s.id === "bump2") return !!A.sa.fin;
   return false;
 }
 function drawStrip(){
@@ -610,7 +616,7 @@ function render(){
   const s = STEPS[A.step];
   $("back").disabled = A.step === 0;
   $("next").hidden = A.step === STEPS.length - 1;
-  $("screen").innerHTML = { start:startScreen, hub:hubScreen, stop:() => stopScreen(STOPS[s.n - 1]), extra:extraScreen, source:sourceScreen, check:checkScreen, hand:handScreen }[s.id]();
+  $("screen").innerHTML = { start:startScreen, hub:hubScreen, bump:bumpScreen, bump2:bump2Screen, stop:() => stopScreen(STOPS[s.n - 1]), extra:extraScreen, source:sourceScreen, check:checkScreen, hand:handScreen }[s.id]();
   wire();
 }
 
@@ -763,7 +769,7 @@ function sourceScreen(){
       ${A.sa.phase === "check" ? `<p class="note"><b>Your first answer is saved.</b> Go to Check it to see what you included.</p>` : ""}
       <textarea data-key="para" style="margin-top:14px" aria-label="Your answer to the question" ${A.sa.phase === "check" ? "readonly" : ""}>${esc(A.txt.para || "")}</textarea>
       <div class="row" style="margin-top:8px">${A.sa.phase === "check" ? "" : micBtn("para") + `<button type="button" class="big" data-undo="para">↶ Undo</button>`}<button type="button" class="big" data-sayans="para">🔊 Read my answer</button>
-        ${A.sa.phase === "check" ? `<button type="button" class="big" data-gostep="check">Go to Check it</button>` : `<button type="button" class="big" id="startCheck" style="background:var(--sel);color:#fff;border-color:var(--sel)" ${wc(A.txt.para) >= 30 ? "" : "disabled"}>Check my answer</button>`}</div>
+        ${A.sa.phase === "check" ? `<button type="button" class="big" data-gostep="check">Go to Check it</button>` : `<button type="button" class="big" id="toBump" style="background:var(--sel);color:#fff;border-color:var(--sel)" ${wc(A.txt.para) >= 30 ? "" : "disabled"}>Done: look at Bump it up</button>`}</div>
       <p class="note" id="paraN" aria-live="polite">${A.sa.phase === "check" ? "" : paraNote()}</p>
     </div></div></div>`;
 }
@@ -831,11 +837,11 @@ function itemBox(it){
 }
 function checkScreen(){
   if (A.sa.phase !== "check") return `<div class="card"><p class="task">Check it</p><h2 class="rd">Write your answer first.</h2>
-    <p class="rd">Finish your source analysis (at least 30 words), then press Check my answer.</p><div class="row"><button type="button" class="big" data-gostep="source">Go to my answer</button></div></div>`;
+    <p class="rd">Write your source analysis (at least 30 words). Look at Bump it up and make it better. Then press Done: check what I included.</p><div class="row"><button type="button" class="big" data-gostep="bump">Go to Bump it up</button></div></div>`;
   if (A.sa.done) return `<div class="card"><p class="task">Check it</p><h2 class="rd">You have checked every level.</h2>
     <ul class="parts">${ROWS.map(r => `<li class="rd"><b>${r[2]} ${esc(r[1])}:</b> my first answer reached ${esc(lvlText(rowLevel(r[0], false)))}; with what I added, ${esc(lvlText(rowLevel(r[0], true)))}.</li>`).join("")}</ul>
     <p class="note">These come from your own ticks. The page did not judge your writing.</p>
-    <div class="row"><button type="button" class="big go" style="background:var(--sel);color:#fff;border-color:var(--sel)" data-gostep="hand">Go to Hand in</button><button type="button" class="big" data-relevel="1">Look at the levels again</button></div></div>`;
+    <div class="row"><button type="button" class="big go" style="background:var(--sel);color:#fff;border-color:var(--sel)" data-gostep="bump2">Next: Levels 7 to 10</button><button type="button" class="big" data-relevel="1">Look at the levels again</button></div></div>`;
   const L = A.sa.lvl, its = curCheck()[L] || [], all = its.every(it => itemState(it.id));
   return `<div class="card"><p class="task">Check it · Level ${L} of 9</p><h2 class="rd">What did I include?</h2>
     <p class="note">Choose the part of your answer that shows it: tap the first word and then the last word, or drag across the words. To take a whole sentence, tap a word and press Select the sentence. Then press Mark it. Your first answer is locked. Anything you add is shown in italics.</p>
@@ -919,10 +925,46 @@ function reportHTML(){
 /* ---------- hand in ---------- */
 const jotMarks = () => ALLQ.reduce((n, q) => n + (A.mk[q.id] || 0), 0);
 const marksLine = () => jotMarks() + " out of " + BASE + (BONUS ? " (plus up to " + BONUS + " bonus)" : "");
+/* ---------- Bump it up: the wall, then my answer ----------
+   One step before Check it (the wall's worked examples up to Level 6; Levels 7 to 10 stay closed) and one
+   after it (Levels 7 to 10 open, by the message the wall listens for). The wall and the answer each get the
+   whole page; a toggle swaps them and the wall stays loaded, so the student keeps their place on it. */
+const finNote = () => { const a = wc(A.txt.final), b = wc(A.sa.base3 || ""); return a + " words" + (a > b ? ", " + (a - b) + " more than when Check it finished." : ". Use Levels 7 to 10 to make it better."); };
+function wallPanes(open, ansHtml, label){
+  const v = (A.bview || {})[STEPS[A.step].id] || "wall";
+  return `<div class="looks bswap" role="group" aria-label="What to show"><span class="task">${label}</span><button type="button" class="big" data-bview="wall" aria-pressed="${v === "wall"}">🧱 The wall</button><button type="button" class="big" data-bview="ans" aria-pressed="${v === "ans"}">✏️ My answer</button></div>
+    <div class="bpane wallpane" data-pane="wall" ${v === "wall" ? "" : "hidden"}><iframe id="wallF" class="wallframe" data-open="${open ? 1 : 0}" title="Bump it up wall" src="bump-it-up.html"></iframe></div>
+    <div class="bpane anspane" data-pane="ans" ${v === "ans" ? "" : "hidden"}>${ansHtml}</div>`;
+}
+function bumpScreen(){
+  const locked = A.sa.phase === "check";
+  const ans = `<div class="q"><p>${esc(srcQ())}</p>${readBtn("Read the question")}</div>
+    <p class="note">${locked ? "<b>This answer is locked for Check it.</b> You can change it again after Check it, at Levels 7 to 10." : "Look at the wall up to Level 6. Then make your answer better here: add, fix, explain more."}</p>
+    <textarea data-key="para" aria-label="My answer" ${locked ? "readonly" : ""}>${esc(A.txt.para || "")}</textarea>
+    <div class="row" style="margin-top:8px">${locked ? "" : micBtn("para") + `<button type="button" class="big" data-undo="para">↶ Undo</button>`}<button type="button" class="big" data-sayans="para">🔊 Read my answer</button>
+      ${locked ? `<button type="button" class="big" data-gostep="check">Go to Check it</button>` : `<button type="button" class="big" id="startCheck" style="background:var(--sel);color:#fff;border-color:var(--sel)" ${wc(A.txt.para) >= 30 ? "" : "disabled"}>Done: check what I included</button>`}</div>
+    <p class="note" id="paraN" aria-live="polite">${locked ? "" : paraNote()}</p>`;
+  return `<div class="card bumpcard">${wallPanes(false, ans, "Bump it up · Foundation to Level 6")}</div>`;
+}
+function bump2Screen(){
+  if (!A.sa.done) return `<div class="card"><p class="task">Levels 7 to 10</p><h2 class="rd">Finish Check it first.</h2>
+    <p class="rd">When you have checked every level, Levels 7 to 10 open on the wall here, and you can change your answer again.</p>
+    <div class="row"><button type="button" class="big" data-gostep="check">Go to Check it</button></div></div>`;
+  if (A.txt.final === undefined) { A.txt.final = A.txt.para || ""; A.sa.base3 = A.txt.final; save(); }
+  const ans = `<div class="q"><p>${esc(srcQ())}</p>${readBtn("Read the question")}</div>
+    <p class="note">Levels 7 to 10 are open on the wall. Make your answer better a third time. Your teacher reads this one first.</p>
+    <textarea data-key="final" aria-label="My final answer">${esc(A.txt.final || "")}</textarea>
+    <div class="row" style="margin-top:8px">${micBtn("final")}<button type="button" class="big" data-undo="final">↶ Undo</button><button type="button" class="big" data-sayans="final">🔊 Read my answer</button>
+      <button type="button" class="big" id="finBtn" style="background:var(--sel);color:#fff;border-color:var(--sel)">Finished: go to Hand in</button></div>
+    <p class="note" id="finN" aria-live="polite">${finNote()}</p>`;
+  return `<div class="card bumpcard">${wallPanes(true, ans, "Bump it up · Levels 7 to 10 open")}</div>`;
+}
+const draftsHTML = () => (A.sa.d1 || A.txt.final !== undefined) ? `<h3>My first draft</h3><p class="rd" style="white-space:pre-wrap">${esc(A.sa.d1 || "(not kept)")}</p>${A.txt.final !== undefined ? `<h3>My final answer, after Levels 7 to 10</h3><p class="rd" style="white-space:pre-wrap">${esc(A.txt.final || "(nothing written)")}</p>` : ""}<h3>My answer as I checked it</h3>` : "";
+
 function handScreen(){
   return `<div class="card"><p class="task">Hand in</p><h2 class="rd">Stop and jot</h2>
     <p class="tot">${marksLine()}, by my own marking. ${jotDone()} of ${ALLQ.length} questions checked.</p>
-    <h2 class="rd">Source analysis: what I included${PICK && curSource() ? " (" + esc(srcLabel()) + ")" : ""}</h2>${PICK ? `<p class="rd"><b>${esc(srcQ())}</b></p>` : ""}<div class="rep">${A.sa.phase === "check" ? reportHTML() : `<p class="rd" style="white-space:pre-wrap">${esc(A.txt.para || "(nothing written)")}</p><p class="note">The check was not done, so there are no highlights.</p>`}</div>
+    <h2 class="rd">Source analysis: what I included${PICK && curSource() ? " (" + esc(srcLabel()) + ")" : ""}</h2>${PICK ? `<p class="rd"><b>${esc(srcQ())}</b></p>` : ""}<div class="rep">${draftsHTML()}${A.sa.phase === "check" ? reportHTML() : `<p class="rd" style="white-space:pre-wrap">${esc(A.txt.para || "(nothing written)")}</p><p class="note">The check was not done, so there are no highlights.</p>`}</div>
     <div class="row" style="margin-top:16px"><button type="button" class="big go" style="background:var(--sel);color:#fff;border-color:var(--sel)" id="printBtn">Print</button>
     <button type="button" class="big" id="copyBtn">Copy my work</button>
     <button type="button" class="big" id="rowBtn">Copy a row for the class sheet</button><span id="copied" role="status"></span></div>
@@ -949,7 +991,8 @@ function noteFor(key){
     if (b) b.disabled = !ok;
     if (n) n.textContent = ok ? "" : needNote(q);
   }
-  if (key === "para"){ const n = $("paraN"); if (n) n.textContent = paraNote(); const c = $("startCheck"); if (c) c.disabled = wc(A.txt.para) < 30; }
+  if (key === "para"){ const n = $("paraN"); if (n) n.textContent = paraNote(); ["startCheck", "toBump"].forEach(id => { const c = $(id); if (c) c.disabled = wc(A.txt.para) < 30; }); }
+  if (key === "final"){ const n = $("finN"); if (n) n.textContent = finNote(); }
 }
 function wire(){
   const S = $("screen");
@@ -1002,7 +1045,12 @@ function wire(){
   S.querySelectorAll("[data-gostep]").forEach(b => b.onclick = () => { if (!steady()) return; go(STEPS.findIndex(x => x.id === b.dataset.gostep)); });
   S.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { if (!steady()) return; A.src = b.dataset.pick; save(); render(); });
   S.querySelectorAll("[data-unpick]").forEach(b => b.onclick = () => { if (!steady() || A.sa.phase === "check") return; A.src = ""; save(); render(); });
-  const sc = $("startCheck"); if (sc) sc.onclick = () => { if (!steady() || wc(A.txt.para) < 30 || (PICK && !curSource())) return; A.sa.orig = A.txt.para || ""; A.sa.phase = "check"; A.sa.lvl = 5; A.sa.done = false; A.sa.checkedAt = Date.now(); SEL = null; NOTYET = null; SAMSG = ""; save(); go(STEPS.findIndex(x => x.id === "check")); };
+  const tb = $("toBump"); if (tb) tb.onclick = () => { if (!steady() || wc(A.txt.para) < 30) return; if (!A.sa.d1) A.sa.d1 = A.txt.para; save(); go(STEPS.findIndex(x => x.id === "bump")); };
+  S.querySelectorAll("[data-bview]").forEach(b => b.onclick = () => { if (!steady()) return; const v = b.dataset.bview; A.bview = Object.assign(A.bview || {}, { [STEPS[A.step].id]: v }); save();
+    S.querySelectorAll("[data-bview]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.bview === v))); S.querySelectorAll(".bpane").forEach(p => p.hidden = p.dataset.pane !== v); });
+  const wf = $("wallF"); if (wf && wf.dataset.open === "1") { const openUp = () => { try { wf.contentWindow.postMessage({ y7hTeacher: true }, "*"); } catch (e) {} }; wf.addEventListener("load", openUp); openUp(); }
+  const fin = $("finBtn"); if (fin) fin.onclick = () => { if (!steady()) return; A.sa.fin = true; A.sa.finAt = Date.now(); save(); go(STEPS.findIndex(x => x.id === "hand")); };
+  const sc = $("startCheck"); if (sc) sc.onclick = () => { if (!steady() || wc(A.txt.para) < 30 || (PICK && !curSource())) return; A.sa.orig = A.txt.para || ""; A.sa.d1 = A.sa.d1 || A.sa.orig; A.sa.phase = "check"; A.sa.lvl = 5; A.sa.done = false; A.sa.checkedAt = Date.now(); SEL = null; NOTYET = null; SAMSG = ""; save(); go(STEPS.findIndex(x => x.id === "check")); };
   S.querySelectorAll("[data-selsent]").forEach(b => b.onclick = () => {
     if (!SEL) { SAMSG = "Tap a word first, then press Select the sentence."; render(); return; }
     const [x, y] = sentenceBounds(SEL.a, SEL.b); SEL = { a: x, b: y, open: false }; SAMSG = ""; refreshSel();
@@ -1049,7 +1097,7 @@ function buildPrint(){
     <p><b>Supports used:</b> ${esc(supportsUsed())} &nbsp; <b>Time on the page:</b> about ${mins()} minutes</p>
     <h2>Stop and jot (my own marks: ${marksLine()})</h2>
     <table><tr><th>Question</th><th>My answer</th><th>Marks</th></tr>${ALLQ.map(q => `<tr><td>${esc(q.q)}</td><td>${esc(A.txt[q.id] || "")}</td><td>${A.mk[q.id] === undefined ? "" : A.mk[q.id] + " / " + q.m}</td></tr>`).join("")}</table>
-    <h2>${esc(srcQ())}${PICK && curSource() ? " (" + esc(srcLabel()) + ")" : ""}</h2>${A.sa.phase === "check" ? reportHTML() : `<div class="ans">${esc(A.txt.para || "(nothing written)")}</div><p>The check was not done.</p>`}
+    <h2>${esc(srcQ())}${PICK && curSource() ? " (" + esc(srcLabel()) + ")" : ""}</h2>${draftsHTML()}${A.sa.phase === "check" ? reportHTML() : `<div class="ans">${esc(A.txt.para || "(nothing written)")}</div><p>The check was not done.</p>`}
     <h2>Lesson log</h2><p>${FS ? `Left full screen or the page ${exits()} time${exits() === 1 ? "" : "s"}.` : "This browser has no full screen, so the lesson was not locked."}</p>
     ${exits() ? `<p>${logLines().map(esc).join("<br>")}</p>` : ""}
     <p style="font-size:9pt;color:#555">The marks and the levels are the student's own. Nothing on the page judged the writing.</p>`;
@@ -1058,7 +1106,9 @@ function plainText(){
   return ["Ancient China " + CFG.id + ": " + CFG.title, "Name: " + A.name, "Supports used: " + supportsUsed(), "Time on the page: about " + mins() + " minutes", "",
     "Stop and jot, my own marks " + marksLine()]
     .concat(ALLQ.map(q => q.q + "\n  " + (A.txt[q.id] || "(nothing written)") + "\n  Marks: " + (A.mk[q.id] === undefined ? "not marked" : A.mk[q.id] + " / " + q.m)))
-    .concat(["", srcQ() + (PICK && curSource() ? " (" + srcLabel() + ")" : ""), A.txt.para || "(nothing written)", ""])
+    .concat(["", srcQ() + (PICK && curSource() ? " (" + srcLabel() + ")" : "")])
+    .concat(A.sa.d1 ? ["First draft:", A.sa.d1] : []).concat(A.txt.final !== undefined ? ["Final answer, after Levels 7 to 10:", A.txt.final || "(nothing written)"] : [])
+    .concat(["Answer as checked:", A.txt.para || "(nothing written)", ""])
     .concat(A.sa.phase === "check" ? ROWS.map(r => r[1] + ": first answer " + lvlText(rowLevel(r[0], false)) + "; with what I added " + lvlText(rowLevel(r[0], true))) : ["The check was not done."])
     .concat(A.sa.phase === "check" ? [""].concat(itemRows().map(({ L, it, st }) => "Level " + L + " | " + it.t + " | " + tagOf(st) + (st && st.hl ? " | highlighted: " + snippet(st) : ""))) : [])
     .concat(["Left full screen or the page: " + (FS ? exits() + " times" : "no full screen in this browser")]).concat(logLines()).join("\n");
@@ -1066,12 +1116,13 @@ function plainText(){
 /* One tab-separated row for a shared sheet. Columns: name, date, minutes on the page, my marks for each
    stop-and-jot question, their total, (when students choose, the source they chose), words in the source answer, for each rubric row the level the first
    answer reached and the level with additions (by the student's own ticks), items added, items skipped,
-   times out of full screen, the answer. It cannot tell you whether any of it is good. */
+   times out of full screen, the answer as checked; then words in the first draft, words in the final answer, the
+   first draft and the final answer (at the end, so older sheets keep their columns). It cannot tell you whether any of it is good. */
 function classRow(){
   const clean = t => String(t || "").replace(/[\t\r\n]+/g, " ").trim();
   return [clean(A.name), new Date().toLocaleDateString("en-AU"), mins()].concat(ALLQ.map(q => A.mk[q.id] === undefined ? "" : A.mk[q.id]))
     .concat([jotMarks()]).concat(PICK ? [A.src || ""] : []).concat([wc(A.txt.para)]).concat(ROWS.flatMap(r => A.sa.phase === "check" ? [rowLevel(r[0], false) || "<5", rowLevel(r[0], true) || "<5"] : ["", ""]))
-    .concat([Object.values(A.sa.items).filter(x => x.s === "add").length, Object.values(A.sa.items).filter(x => x.s === "skip").length, FS ? exits() : "no lock", clean(A.txt.para)]).join("\t");
+    .concat([Object.values(A.sa.items).filter(x => x.s === "add").length, Object.values(A.sa.items).filter(x => x.s === "skip").length, FS ? exits() : "no lock", clean(A.txt.para), wc(A.sa.d1), A.txt.final === undefined ? "" : wc(A.txt.final), clean(A.sa.d1), clean(A.txt.final)]).join("\t");
 }
 
 $("readPage").onclick = () => { if (!steady()) return; if (reading) stopReading(); else readEls(readPageEls()); };
