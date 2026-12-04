@@ -5,6 +5,7 @@ const fs = require("fs"), path = require("path");
 const C = require(path.join(__dirname, "..", "content43.js"));
 const CFG = {
   id: C.id, title: C.title, key: "china43.access.v1",
+  hub: C.id,
   intro: "Read three parts of your textbook, or the short versions here, and jot at each part. Then compare two paintings of Qin Shi Huang and decide how far you can trust each one.",
   videos: {},
   srcQ: C.question,

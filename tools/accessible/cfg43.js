@@ -3,6 +3,7 @@ const CFG = {
  "id": "4.3",
  "title": "Qin Shi Huang: two views",
  "key": "china43.access.v1",
+ "hub": "4.3",
  "intro": "Read three parts of your textbook, or the short versions here, and jot at each part. Then compare two paintings of Qin Shi Huang and decide how far you can trust each one.",
  "videos": {},
  "srcQ": "How do Sources A and B show Qin Shi Huang differently, and how far can we trust each one?",
