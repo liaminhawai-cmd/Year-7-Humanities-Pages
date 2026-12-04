@@ -4088,7 +4088,7 @@ function updateNav(id){
   const group={morphtable:"morphtable", glossary:"glossary", report:"report"}[id] || "home";
   document.querySelectorAll(".topnav button").forEach(b=>b.classList.toggle("on", b.dataset.scr===group));
 }
-function goLesson(){ if(ONLY_BUILD && cur) startBuild(LESSON_BY_ID[cur]); else if(cur) openLesson(cur, false); else go("home"); }
+function goLesson(){ if(ONLY_BUILD && cur) renderStudy(LESSON_BY_ID[cur]); else if(cur) openLesson(cur, false); else go("home"); }
 /* vocab-hub.html?only=build#4.3 : the builder for that lesson only */
 const ONLY_BUILD = new URLSearchParams(location.search).get("only")==="build";
 if(ONLY_BUILD) document.body.classList.add("onlybuild");
@@ -4691,7 +4691,8 @@ function finishBuild(l){ FG.release();
     <div class="big ${cls}">${b.clean} / ${b.total}</div>
     <p class="muted">Every word is built. “Clean” means you placed it correctly on the first full attempt, anything you had to redo still counts as done, just not clean.</p></div>
     <div class="nextrow" style="justify-content:center">${ONLY_BUILD
-      ? `<button class="btn btn-ghost" onclick="fgRestart()">Build them again</button>`
+      ? `<button class="btn btn-ghost" onclick="goLesson()">Read the words again</button>
+      <button class="btn btn-ghost" onclick="fgRestart()">Build them again</button>`
       : `<button class="btn btn-ghost" onclick="goLesson()">back to lesson</button>
       <button class="btn btn-primary" onclick="startApply(LESSON_BY_ID['${l.id}'])">Use the words →</button>`}</div>`;
 }
@@ -5190,7 +5191,7 @@ go("home");
 function openFromHash(){
   const id=decodeURIComponent(location.hash.slice(1));
   if(!id || !LESSON_BY_ID[id]) return;
-  if(ONLY_BUILD){ cur=id; L(id).studied=true; save(); startBuild(LESSON_BY_ID[id]); return; }
+  if(ONLY_BUILD){ cur=id; renderStudy(LESSON_BY_ID[id]); return; }  /* meet the words, then its button starts the build */
   openLesson(id, true);
 }
 openFromHash();
