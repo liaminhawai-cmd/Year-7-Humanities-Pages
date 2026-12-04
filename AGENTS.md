@@ -747,3 +747,5 @@ somewhere else, name it and finish the asked task first.
 
 If a topic has no glossary, report that it has no glossary. Writing one and
 shipping it quietly puts words in front of students that no teacher chose.
+
+A lesson config can set `hub` (4.3 does): the online lesson then has a Word builder step holding `history/china/vocab-hub.html?only=build#<id>` across the whole page. `?only=build` opens that lesson's word builder and nothing else: no warm-up review, no Meet the words, no Use the words, no base camp or stretch, no hub navigation, and no hub fullscreen lock (the lesson page keeps its own). Progress saves to the same hub storage, so it shows on the hub's report. Reading stops open on "Read ... in your textbook"; a Textbook / Short version toggle shows the simpler retelling, remembered per student and listed in the report as a support used. Never make the short version the default.

@@ -309,7 +309,7 @@ const WORDS = CFG.words;
   const s = document.createElement("style");
   s.textContent = CRITERIA.map(c => ".g-" + c.key + " .big{border-color:" + c.ink + ";border-style:" + (c.underline === "dotted" ? "dotted" : c.underline === "dashed" ? "dashed" : "solid") + (c.underline === "double" ? ";border-width:5px" : "") + "}.g-" + c.key + " .lab{color:" + c.ink + "}").join("")
     + ".g-answer .big{border-color:#555}.g-answer .lab{color:#333}"
-    + ".hubcard{display:flex;flex-direction:column;height:100%}.hubframe{flex:1 1 auto;width:100%;min-height:440px;border:2px solid var(--line);border-radius:12px;background:#fff}"
+    + "main:has(.hubcard){padding:0;overflow:hidden}.wrap:has(.hubcard){max-width:none;height:100%;zoom:1}.card.hubcard{display:flex;flex-direction:column;padding:0;overflow:hidden;height:100%;min-height:360px;border:0;border-radius:0}.hubframe{flex:1 1 auto;width:100%;height:100%;border:0;background:#fff}"
     + ".readbox{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 16px;font-size:1.08em;line-height:1.6}"
     + ".facts,.parts{margin:8px 0 0;padding-left:1.3em}.facts li{margin:0 0 8px;list-style:none;padding:0}.plain{font-style:italic;color:#333;margin:2px 0 10px 12px;border-left:4px solid #bbb;padding-left:10px}"
     + ".psg{border-left:6px solid #176b87;background:#fff;border-radius:8px;padding:8px 14px;margin:8px 0}.src{max-width:100%;height:auto;border-radius:10px}img.tall{max-height:70vh;width:auto}.lnk{display:inline-block;margin-top:6px}.bandrow{margin:0 0 18px}";
@@ -535,7 +535,7 @@ function startMic(key){
 
 
 /* ---------- the pages ---------- */
-const STEPS = [{ id:"start", label:"Start" }].concat(CFG.hub ? [{ id:"hub", label:"Vocab hub" }] : [])
+const STEPS = [{ id:"start", label:"Start" }].concat(CFG.hub ? [{ id:"hub", label:"Word builder" }] : [])
   .concat(STOPS.map(st => ({ id:"stop", n:st.n, label:(st.read ? "Read " : "Stop ") + st.n })))
   .concat(EXTRA ? [{ id:"extra", label:EXTRA.label }] : [])
   .concat([{ id:"source", label:"Source analysis" }, { id:"check", label:"Check it" }, { id:"hand", label:"Hand in" }]);
@@ -644,8 +644,8 @@ function startScreen(){
 
 /* ---------- the vocab hub, inside the lesson ---------- */
 function hubScreen(){
-  return `<div class="card hubcard"><p class="task">Words · Vocab hub ${esc(CFG.hub)}</p>
-    <iframe class="hubframe" title="Ancient China vocab hub, lesson ${esc(CFG.hub)}" src="../china/vocab-hub.html#${esc(CFG.hub)}"></iframe></div>`;
+  return `<div class="card hubcard">
+    <iframe class="hubframe" title="Word builder, lesson ${esc(CFG.hub)}" src="../china/vocab-hub.html?only=build#${esc(CFG.hub)}"></iframe></div>`;
 }
 
 /* ---------- the stops ---------- */
@@ -672,9 +672,17 @@ function qBox(q){
       <div class="selfm" role="group" aria-label="My marks"><b>My marks:</b> ${Array.from({ length:q.m + 1 }, (_, v) => `<button type="button" class="big" data-mk="${q.id}" data-v="${v}" aria-pressed="${A.mk[q.id] === v}">${v}</button>`).join("")}</div></div></div>`;
 }
 /* a reading stop: the textbook section to read, and a plain retelling that can be read aloud */
+/* The textbook is the default. The short version (simpler English) is one tap away and the choice is remembered. */
 function readPanel(st){
-  return `<div><p class="note rd">Read ${st.ref ? esc(st.ref) + " in your textbook" : "\"" + esc(st.heading) + "\" in your textbook, page " + st.page}. Or read this short version:</p>
-    <div class="readbox">${st.read.map(p => `<p class="rd">${esc(p)}</p>`).join("")}</div>${readBtn("Read this to me")}</div>`;
+  const short = A.rv === "short";
+  const where = st.ref ? esc(st.ref) + " in your textbook" : "\"" + esc(st.heading) + "\" in your textbook, page " + st.page;
+  return `<div><div class="looks" role="group" aria-label="What to read"><span class="lbl">Read</span>
+      <button type="button" class="big" data-rv="book" aria-pressed="${!short}">Textbook</button>
+      <button type="button" class="big" data-rv="short" aria-pressed="${short}">Short version</button></div>
+    ${short
+      ? `<p class="note">A shorter version of ${where}, in simpler English:</p>
+    <div class="readbox">${st.read.map(p => `<p class="rd">${esc(p)}</p>`).join("")}</div>${readBtn("Read this to me")}`
+      : `<div class="readbox"><p class="rd">Read ${where}.</p></div>`}</div>`;
 }
 function stopScreen(st){
   return `<div class="card"><p class="task">${st.read ? "Read and jot" : "Stop and jot"} · ${st.n} of ${STOPS.length}</p><h2 class="rd">${esc(st.title)}</h2>
@@ -922,6 +930,7 @@ function wire(){
     b.onclick = () => { if (!steady()) return; if (recKey === b.dataset.mic) stopMic(); else startMic(b.dataset.mic); };
   });
   S.querySelectorAll("[data-rate]").forEach(b => b.onclick = () => { if (!steady()) return; A.rate = +b.dataset.rate; save(); render(); speak("This is the reading speed."); });
+  S.querySelectorAll("[data-rv]").forEach(b => b.onclick = () => { if (!steady()) return; A.rv = b.dataset.rv; if (A.rv === "short") A.used.short = true; save(); render(); });
   S.querySelectorAll("[data-sup]").forEach(b => b.onclick = () => {
     if (!steady()) return;
     const k = b.dataset.sup; A.sup[k] = !A.sup[k]; if (A.sup[k]) A.used[k] = true;
@@ -1028,6 +1037,7 @@ function classRow(){
 
 $("readPage").onclick = () => { if (!steady()) return; if (reading) stopReading(); else readEls(readPageEls()); };
 A.sup = Object.assign({ big:false, read:false, mic:false }, A.sup); A.used = A.used || {}; A.chk = A.chk || {}; A.mk = A.mk || {};
+if (typeof SUPPORT_NAMES === "object") SUPPORT_NAMES.short = "Short reading version";
 setZoom(A.zoom); applyTint(); applySupports(); setReadUI();
 render();
 if (A.sup.mic && SR) openMic();
