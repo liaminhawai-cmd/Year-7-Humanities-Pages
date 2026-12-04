@@ -11,7 +11,7 @@ const CFG = {
   srcQ: C.question,
   words: C.words.map(([w, m]) => [w.toLowerCase(), m]),
   stops: C.reading.map(r => ({ n: r.n, title: r.title, heading: r.heading, page: r.page, ref: r.ref, read: r.read, qs: r.qs })),
-  extra: { label: "Going further", task: "Going further", title: "Who told the story?", items: [C.further] },
+  extra: { label: "Going further (optional)", task: "Going further · optional extension", title: "Who told the story?", items: [C.further] },
   stems: C.stems,
   answerStems: C.answerStems,
   levels: C.levels

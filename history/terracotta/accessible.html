@@ -310,6 +310,7 @@ const WORDS = CFG.words;
   s.textContent = CRITERIA.map(c => ".g-" + c.key + " .big{border-color:" + c.ink + ";border-style:" + (c.underline === "dotted" ? "dotted" : c.underline === "dashed" ? "dashed" : "solid") + (c.underline === "double" ? ";border-width:5px" : "") + "}.g-" + c.key + " .lab{color:" + c.ink + "}").join("")
     + ".g-answer .big{border-color:#555}.g-answer .lab{color:#333}"
     + "main:has(.hubcard){padding:0;overflow:hidden}.wrap:has(.hubcard){max-width:none;height:100%;zoom:1}.card.hubcard{display:flex;flex-direction:column;padding:0;overflow:hidden;height:100%;min-height:360px;border:0;border-radius:0}.hubframe{flex:1 1 auto;width:100%;height:100%;border:0;background:#fff}"
+    + ".nocopy{-webkit-user-select:none;user-select:none}.tbsrc{border-left:6px solid #176b87;padding:2px 12px;margin:8px 0}.tbsrc ul{margin:4px 0;padding-left:1.2em}.pastenote{color:#8a1c1c;font-weight:700;margin:4px 0}"
     + ".readbox{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 16px;font-size:1.08em;line-height:1.6}"
     + ".facts,.parts{margin:8px 0 0;padding-left:1.3em}.facts li{margin:0 0 8px;list-style:none;padding:0}.plain{font-style:italic;color:#333;margin:2px 0 10px 12px;border-left:4px solid #bbb;padding-left:10px}"
     + ".psg{border-left:6px solid #176b87;background:#fff;border-radius:8px;padding:8px 14px;margin:8px 0}.src{max-width:100%;height:auto;border-radius:10px}img.tall{max-height:70vh;width:auto}.lnk{display:inline-block;margin-top:6px}.bandrow{margin:0 0 18px}";
@@ -672,6 +673,32 @@ function qBox(q){
       <div class="selfm" role="group" aria-label="My marks"><b>My marks:</b> ${Array.from({ length:q.m + 1 }, (_, v) => `<button type="button" class="big" data-mk="${q.id}" data-v="${v}" aria-pressed="${A.mk[q.id] === v}">${v}</button>`).join("")}</div></div></div>`;
 }
 /* a reading stop: the textbook section to read, and a plain retelling that can be read aloud */
+/* ---------- the textbook text, for the class only ----------
+   textbook.enc.js holds the textbook sections encrypted. The key comes only in the class link, after the #
+   (#k=...), and is then kept on this device, so a reload or the hub's link still works. Without it the page
+   says where to read in the book, as before. */
+let TB = null;
+(async () => {
+  if (!window.TB_ENC || !(window.crypto && crypto.subtle)) return;
+  const m = location.hash.match(/k=([A-Za-z0-9_-]{20,})/), LK = "y7h.tb." + CFG.id;
+  let k = m ? m[1] : null;
+  try { if (k) localStorage.setItem(LK, k); else k = localStorage.getItem(LK); } catch (e) {}
+  if (!k) return;
+  const b = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+  try {
+    const key = await crypto.subtle.importKey("raw", b(k), "AES-GCM", false, ["decrypt"]);
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b(TB_ENC.iv) }, key, b(TB_ENC.ct));
+    TB = JSON.parse(new TextDecoder().decode(pt)); render();
+  } catch (e) { try { localStorage.removeItem(LK); } catch (e2) {} }
+})();
+function tbHtml(st){
+  const sec = TB && TB.sections[st.heading]; if (!sec) return "";
+  return `<div class="readbox nocopy"><h3 class="rd">${esc(st.heading)}</h3>${sec.map(p => typeof p === "string"
+      ? (p.startsWith("##") ? `<h3 class="rd">${esc(p.slice(2))}</h3>` : `<p class="rd">${esc(p)}</p>`)
+      : `<div class="tbsrc"><p class="rd"><b>${esc(p.title)}</b></p><ul>${p.items.map(i => `<li class="rd">${esc(i)}</li>`).join("")}</ul><p class="cap rd">${esc(p.caption)}</p></div>`).join("")}
+    <p class="cap">${esc(TB.cite)}</p></div>${readBtn("Read this to me")}`;
+}
+
 /* The textbook is the default. The short version (simpler English) is one tap away and the choice is remembered. */
 function readPanel(st){
   const short = A.rv === "short";
@@ -682,7 +709,7 @@ function readPanel(st){
     ${short
       ? `<p class="note">A shorter version of ${where}, in simpler English:</p>
     <div class="readbox">${st.read.map(p => `<p class="rd">${esc(p)}</p>`).join("")}</div>${readBtn("Read this to me")}`
-      : `<div class="readbox"><p class="rd">Read ${where}.</p></div>`}</div>`;
+      : (tbHtml(st) || `<div class="readbox"><p class="rd">Read ${where}.</p></div>`)}</div>`;
 }
 function stopScreen(st){
   return `<div class="card"><p class="task">${st.read ? "Read and jot" : "Stop and jot"} · ${st.n} of ${STOPS.length}</p><h2 class="rd">${esc(st.title)}</h2>
@@ -923,6 +950,13 @@ function wire(){
   const S = $("screen");
   const nm = $("nm"); if (nm) nm.addEventListener("input", () => { A.name = nm.value; save(); });
   S.querySelectorAll("textarea[data-key]").forEach(ta => ta.addEventListener("input", () => { A.txt[ta.dataset.key] = ta.value; save(); noteFor(ta.dataset.key); drawStrip(); }));
+  /* answers are typed or spoken, not pasted; the report counts tries */
+  S.querySelectorAll("textarea[data-key]").forEach(ta => ta.addEventListener("paste", e => {
+    e.preventDefault(); A.pastes = (A.pastes || 0) + 1; save();
+    let n = ta.nextElementSibling; if (!n || !n.classList.contains("pastenote")) { n = document.createElement("p"); n.className = "pastenote"; n.setAttribute("role", "status"); ta.after(n); }
+    n.textContent = "Pasting is off. Type it in your own words, or use Voice typing.";
+  }));
+  S.querySelectorAll(".nocopy").forEach(el => ["copy", "cut", "contextmenu", "dragstart"].forEach(ev => el.addEventListener(ev, e => e.preventDefault())));
   S.querySelectorAll("[data-readel]").forEach(b => b.onclick = () => (b.previousElementSibling && b.previousElementSibling.matches(".readbox")) ? readEls([...b.previousElementSibling.querySelectorAll(".rd")]) : readEls([b.previousElementSibling && b.previousElementSibling.matches(".psg") ? b.previousElementSibling : b.parentElement.querySelector(".rd, p")]));
   S.querySelectorAll("[data-sayans]").forEach(b => b.onclick = () => speak(A.txt[b.dataset.sayans] || "Nothing written yet."));
   S.querySelectorAll("[data-mic]").forEach(b => {

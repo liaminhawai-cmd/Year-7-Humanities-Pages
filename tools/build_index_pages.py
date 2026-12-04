@@ -652,6 +652,7 @@ def build(spec):
 {hero}{secs}{note}
 </main>
 <footer>{FOOT}</footer>
+<script>/* a class link's #k= key goes on to the online lesson */if(/[#&]k=/.test(location.hash))document.querySelectorAll('a[href$="accessible.html"]').forEach(function(a){{a.href=a.getAttribute('href')+location.hash;}});</script>
 </body>
 </html>
 """

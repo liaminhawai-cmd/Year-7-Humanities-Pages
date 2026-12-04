@@ -78,7 +78,7 @@ module.exports = {
         { id: "4b", kind: "link", m: 2, min: 8, q: "How did the first Han emperor treat people differently from the Qin?", stems: ["The first Han emperor ", "The Qin had ", "This was different because "],
           a: "1 mark: his fairness and reforms eased the suffering and fear the Qin had caused.\n2 marks: sets it against the Qin: he gave jobs for talent and skill (merit), while the Qin ruled by fear, harsh laws and forced labour. [The Han Dynasty, page 424]" }] }],
   /* Going further: the bridge to the sources' accuracy. */
-  further: { id: "f", kind: "weigh", m: 3, min: 12,
+  further: { id: "f", kind: "weigh", m: 3, min: 12, bonus: true,   /* optional extension: bonus marks, never counted against a student */
     q: "The textbook says about 460 scholars were buried alive. The story was first written down more than 100 years later by Sima Qian, a historian of the Han dynasty, which replaced the Qin. Why might a Han historian tell the worst version of Qin Shi Huang?",
     stems: ["The Han dynasty ", "So a Han historian might ", "This means we should "],
     a: "1 mark: says the Han replaced the Qin.\n2 marks: links it: Han writers had a reason to make the Qin look bad, to show the Han deserved to rule.\n3 marks: draws the lesson for historians: the story may be exaggerated, so we treat it carefully and check it against other evidence. (Modern historians doubt the details; many think he did have scholars killed, but not buried alive.)" },

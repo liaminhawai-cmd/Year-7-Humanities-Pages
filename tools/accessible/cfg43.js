@@ -200,8 +200,8 @@ const CFG = {
   }
  ],
  "extra": {
-  "label": "Going further",
-  "task": "Going further",
+  "label": "Going further (optional)",
+  "task": "Going further · optional extension",
   "title": "Who told the story?",
   "items": [
    {
@@ -209,6 +209,7 @@ const CFG = {
     "kind": "weigh",
     "m": 3,
     "min": 12,
+    "bonus": true,
     "q": "The textbook says about 460 scholars were buried alive. The story was first written down more than 100 years later by Sima Qian, a historian of the Han dynasty, which replaced the Qin. Why might a Han historian tell the worst version of Qin Shi Huang?",
     "stems": [
      "The Han dynasty ",

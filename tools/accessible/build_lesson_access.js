@@ -75,6 +75,8 @@ parts.CARET = parts.CARET.replace(/drawStrip\(\);\n\}/, "drawStrip(); noteFor(ke
 let body = fs.readFileSync(path.join(__dirname, "lesson_access_body.js"), "utf8");
 body = body.replace("/*@@CFG@@*/", () => cfg);
 for (const [k, v] of Object.entries(parts)) body = body.replace("/*@@" + k + "@@*/", () => v);
-const out = head + css + shell + '<script src="content.js"></script>\n<script>\n' + body + "</script>\n</body>\n</html>\n";
+/* A lesson whose folder holds textbook.enc.js (4.3, until 31 December 2026) loads it; the page reads it only with the class link's key. */
+const TBJS = fs.existsSync(path.join(path.dirname(OUT), "textbook.enc.js")) ? '<script src="textbook.enc.js"></script>\n' : "";
+const out = head + css + shell + TBJS + '<script src="content.js"></script>\n<script>\n' + body + "</script>\n</body>\n</html>\n";
 fs.writeFileSync(OUT, out);
 console.log("wrote", OUT, out.length);
