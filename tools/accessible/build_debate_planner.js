@@ -16,6 +16,8 @@ const extra = `
   .gh .sub{font:500 16px/1.3 system-ui,sans-serif}
   .boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .boxes.one{grid-template-columns:minmax(0,1fr)}
+  .boxes.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .nmrow{margin:0 0 6px;flex-wrap:nowrap;align-items:center;gap:8px} .nmrow label{font-weight:800;flex:0 0 auto} .nmrow input{flex:1 1 auto;min-width:0;width:auto}
   body.zbig .boxes{grid-template-columns:minmax(0,1fr)}
   .wb{border:3px solid var(--k,#1f3d47);border-radius:14px;padding:10px 12px;background:#fff}
   .k-reb .wb{border-style:dashed}
@@ -42,7 +44,7 @@ const head = s.slice(0, s.indexOf("<style>"))
   .replace(/<title>[^<]*<\/title>/, "<title>Debate planner</title>")
   .replace(/<!--[\s\S]*?-->/, `<!--
   Ancient China 4.3 debate planner, online, for a student who works better on a device than on paper. The
-  boxes, starters, words and sixteen evidence cards are the paper planner's, word for word
+  boxes, starters, words and info pack are the paper planner's, word for word
   (build43debate.js in the private Year-7-Humanities repository). There are no model answers: this is
   planning, not marking. Each box has its starter, voice typing, undo and read my answer, and is saved on
   this device as it is typed (debate43.planner.v1).
@@ -64,6 +66,7 @@ const parts = {
 };
 parts.CARET = parts.CARET.replace(/drawStrip\(\);\n\}/, "drawStrip(); noteFor(key);\n}");
 let body = fs.readFileSync(path.join(__dirname, "debate_planner_body.js"), "utf8");
+parts.INFOPACK = fs.readFileSync(path.join(__dirname, "..", "infopack43.js"), "utf8").replace(/^if \(typeof module[^\n]*\n?/m, "");
 for (const [k, v] of Object.entries(parts)) body = body.replace("/*@@" + k + "@@*/", () => v);
 const out = head + css + shell + "<script>\n\"use strict\";\n" + body + "</script>\n</body>\n</html>\n";
 fs.writeFileSync(OUT, out);

@@ -13,39 +13,26 @@ const WORDS = [
   ["Tyrant", "A ruler who holds total power and uses it in a cruel or unfair way."],
   ["Legalism", "A belief that people are best controlled by strict laws, with rewards for those who obey and harsh punishments for those who do not."],
   ["Reform", "A change made to improve how something is run."]];
-const WQ = "Wikipedia, “Qin Shi Huang”", WB = "Wikipedia, “Burning of books and burying of scholars”", WD = "Wikipedia, “Qin dynasty”", WM = "Wikipedia, “Mausoleum of the First Qin Emperor”";
-const CARDS = [
-  ["One country", "By 221 BCE Qin Shi Huang had conquered all the other warring states. He became the first emperor of a united China.", WQ],
-  ["One way of writing", "His minister Li Si made the Qin script the standard for all of China. People who spoke different dialects could now read the same writing.", WQ],
-  ["Same money and measures", "He made weights and measures the same everywhere and replaced the states' different money with one coin. Wagon axles had to be one standard length, to help transport on the roads.", WQ],
-  ["Roads and canals", "He built a large network of roads and canals for trade and communication.", WQ],
-  ["The Great Wall", "He joined separate state walls into one Great Wall. Hundreds of thousands of workers were made to build it, and an unknown number died.", WQ],
-  ["Building his tomb", "Sima Qian, a historian writing about 100 years later, says 700,000 men built the tomb. The historian John Man says that number is bigger than any city of the time.", WQ],
-  ["The Terracotta Army", "About 6,000 clay soldiers were made to protect him in the afterlife. Farmers found them in 1974.", WQ],
-  ["Only one set of ideas", "All other philosophies were banned. Legalism became the only set of ideas allowed.", WQ],
-  ["Burning books", "From 213 BCE, history books other than Qin's, and books of poetry and philosophy, were to be burned. Anyone who had not burned theirs after 30 days could be tattooed and sent to build the Great Wall. Copies were kept in the emperor's library.", WB],
-  ["The scholars", "Sima Qian wrote that 460 scholars were buried alive. Modern historians doubt the details. Many think scholars were killed, but not buried alive.", WB],
-  ["Living forever", "As he grew old, he searched for an elixir that would let him live forever. He died in 210 BCE, aged 49.", WQ],
-  ["A short dynasty", "Revolts broke out after he died. By 206 BCE his dynasty had collapsed, and the Han dynasty took over.", WD],
-  ["Who wrote his story", "Han dynasty historians, who wrote after the Qin fell, often showed him as a tyrant. Some of that view comes from their harsh judgements.", WQ],
-  ["Views change", "In 1941 the historian Ma Feibai called him “one of the great heroes of Chinese history”. Traditional Chinese histories almost always called him a cruel tyrant.", WQ],
-  ["Remembered today", "His tomb and the Terracotta Army became a World Heritage Site in 1987. His main tomb has still not been opened.", WM + "; " + WQ],
-  ["Your own evidence", "", "Where did you find it?"]];
+/* The info pack (INFOPACK) is put in here by build_debate_planner.js from tools/infopack43.js, which
+   make_infopack43.js writes from saved Wikipedia texts. Edit that script, not this file. */
+/*@@INFOPACK@@*/
 /* The boxes, in the paper's order. kind: team ● dark, intro ▲ gold, arg ■ blue, reb ◆ red (dashed), after ✎ grey.
    A box with a starter has a button that adds the starter to the writing; the starter is the paper's own line. */
 const GROUPS = [
   { id:"team",  kind:"team",  step:"Our team",           title:"Our team",           sub:"plan together, so nobody repeats an argument", boxes:[
-    { key:"goal", label:"Our team goal" }, { key:"spk1", label:"Speaker 1 argues" }, { key:"spk2", label:"Speaker 2 argues" }, { key:"spk3", label:"Speaker 3 argues" }] },
+    { key:"goal", label:"Our team goal" }, { key:"spk1", label:"Speaker 1 argues", name:"us1" }, { key:"spk2", label:"Speaker 2 argues", name:"us2" }, { key:"spk3", label:"Speaker 3 argues", name:"us3" }] },
   { id:"intro", kind:"intro", step:"My intro",           title:"My intro",           sub:"only if I am my team's first speaker", boxes:[
     { key:"intro1", starter:"Today's topic is… Our team agrees / disagrees." }, { key:"intro2", starter:"To commemorate means… Our team will show that…" }] },
   { id:"arg",   kind:"arg",   step:"My argument",        title:"My argument",        sub:"one argument, with evidence", boxes:[
     { key:"arg1", starter:"We think… because…" }, { key:"arg2", starter:"For example,…" }, { key:"arg3", starter:"This shows that…" }] },
+  { id:"them",  kind:"team",  step:"Their team",         title:"Their team",         sub:"their names, and what each one argued", boxes:[
+    { key:"them1", label:"Speaker 1 argued", name:"them1" }, { key:"them2", label:"Speaker 2 argued", name:"them2" }, { key:"them3", label:"Speaker 3 argued", name:"them3" }] },
   { id:"ready", kind:"reb",   step:"Get ready to rebut", title:"Get ready to rebut", sub:"before the debate", boxes:[
     { key:"ready1", starter:"The other team will probably say…" }, { key:"ready2", starter:"But… In fact, the evidence shows…" }] },
   { id:"while", kind:"reb",   step:"While they speak",   title:"While they speak",   sub:"write what the speaker before you really says", boxes:[
-    { key:"while1", starter:"They said that…" }, { key:"while2", starter:"Their example was…" }] },
+    { key:"while1", starter:"(name) said that…" }, { key:"while2", starter:"Their example was…" }] },
   { id:"myreb", kind:"reb",   step:"My rebuttal",        title:"My rebuttal",        sub:"answer what they really said, not what you guessed", boxes:[
-    { key:"myreb1", starter:"They said that… But…" }, { key:"myreb2", starter:"In fact,… So their point does not work, because…" }] },
+    { key:"myreb1", starter:"(name) said that… But…" }, { key:"myreb2", starter:"In fact,… So their point does not work, because…" }] },
   { id:"after", kind:"after", step:"After the debate",   title:"After the debate",   sub:"", boxes:[
     { key:"after1", starter:"The strongest argument I heard was… because…" }, { key:"after2", starter:"One thing our team did well, and one thing we would fix:" }] }];
 const GLYPH = { team:"●", intro:"▲", arg:"■", reb:"◆", after:"✎" };
@@ -59,7 +46,7 @@ const BOXES = GROUPS.flatMap(g => g.boxes.map(b => Object.assign({ kind:g.kind, 
 const boxLabel = b => b.starter || b.label;
 const GROUP = Object.fromEntries(GROUPS.map(g => [g.id, g]));
 
-let A = { name:"", team:"", spk:0, topic:TOPIC, txt:{}, step:0, zoom:1, rate:.9, tint:"cream",
+let A = { name:"", team:"", spk:0, topic:TOPIC, txt:{}, names:{}, step:0, zoom:1, rate:.9, tint:"cream",
           sup:{ big:false, read:false, mic:false }, used:{}, started:0, secs:0, log:[] };
 try { const x = JSON.parse(localStorage.getItem(KEY)); if (x) A = Object.assign(A, x); } catch (e) {}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {} }
@@ -76,6 +63,7 @@ const STEPS = [{ id:"start", label:"Start" }].concat(GROUPS.map(g => ({ id:g.id,
 function stepDone(s){
   if (s.id === "start") return !!(A.name || "").trim();
   if (s.id === "hand") return false;
+  if (GROUP[s.id].boxes.some(b => b.name && (A.names[b.name] || "").trim())) return true;
   return GROUP[s.id].boxes.some(b => wc(A.txt[b.key]) > 0);
 }
 function drawStrip(){
@@ -129,24 +117,29 @@ function writeBox(b){
   return `<div class="wb"><div class="stems" style="margin:0 0 8px">${b.starter
       ? `<button type="button" class="big" data-stem="${b.key}">${esc(b.starter)}</button>`
       : `<p class="lab rd" style="margin:0">${esc(b.label)}</p>${readBtn("Read this")}`}</div>
+    ${b.name ? `<div class="row nmrow"><label for="nm_${b.name}">Name</label><input id="nm_${b.name}" data-name="${b.name}" type="text" autocomplete="off" value="${esc(A.names[b.name] || "")}"></div>` : ""}
     <textarea data-key="${b.key}" aria-label="${esc(label)}">${esc(t)}</textarea>
     <div class="row" style="margin-top:8px">${micBtn(b.key)}<button type="button" class="big" data-undo="${b.key}">↶ Undo</button><button type="button" class="big" data-sayans="${b.key}">🔊 Read my answer</button><span class="note" id="wn_${b.key}" style="margin:0">${wc(t)} words</span></div></div>`;
 }
-const cardHTML = (c, i) => `<div class="ev"><span class="rd"><b>${i + 1}  ${esc(c[0])}.</b> ${c[1] ? esc(c[1]) + " " : ""}<i class="cap">${esc(c[2])}</i></span>${readBtn("Read this card")}
-    <button type="button" class="big" data-card="${i + 1}">Add (card ${i + 1})</button></div>`;
+/* One part of the info pack: Wikipedia's own words, and a plain version beside the harder ones, labelled. */
+const partHTML = p => `<div class="ev"><h3 class="rd" style="margin:0;flex:1 1 100%">${p.n}  ${esc(p.title)}</h3>
+    ${p.items.map(it => `<div style="flex:1 1 100%"><div><p class="rd" style="margin:4px 0">${esc(it.text)} <i class="cap">${esc(INFOPACK.sources[it.src].name)}</i></p>${readBtn("Read this")}</div>
+      ${it.plain ? `<div><p class="rd" style="margin:6px 0 4px;padding:6px 10px;background:#eef3f4;border-radius:8px"><b>In plain words:</b> ${esc(it.plain)}</p>${readBtn("Read the plain words")}</div>` : ""}</div>`).join("")}
+    <button type="button" class="big" data-part="${p.n}">Add (info pack part ${p.n})</button></div>`;
 function groupScreen(g){
   const head = `<div class="gh"><span aria-hidden="true">${GLYPH[g.kind]}</span><span class="rd">${esc(g.title)}</span>${g.sub ? `<span class="sub">${esc(g.sub)}</span>` : ""}</div>`;
   let note = "";
   if (g.id === "intro" && A.spk > 1) note = `<p class="note">You chose speaker ${A.spk}. This step is for a team's first speaker.</p>`;
   if (g.id === "arg") return `<div class="card k-${g.kind}">${head}<div class="two"><div class="boxes one scrollcol" tabindex="0" role="region" aria-label="My argument boxes">${g.boxes.map(writeBox).join("")}</div>
-    <div><h3 style="margin-top:0">Evidence cards</h3><div class="cards scrollcol" tabindex="0" role="region" aria-label="Evidence cards">${CARDS.map(cardHTML).join("")}</div></div></div></div>`;
-  return `<div class="card k-${g.kind}">${head}${note}<div class="boxes">${g.boxes.map(writeBox).join("")}</div></div>`;
+    <div><h3 style="margin-top:0">Info pack</h3><div class="cards scrollcol" tabindex="0" role="region" aria-label="Info pack">${INFOPACK.parts.map(partHTML).join("")}
+      <p class="cap" style="font-size:13px">${esc(INFOPACK.licence)} ${INFOPACK.credits.map(esc).join("; ")}</p></div></div></div></div>`;
+  return `<div class="card k-${g.kind}">${head}${note}<div class="boxes${g.id === "them" ? " three" : ""}">${g.boxes.map(writeBox).join("")}</div></div>`;
 }
 
 /* ---------- hand in ---------- */
-const cardsUsed = () => {
+const partsUsed = () => {
   const found = new Set();
-  ["arg1", "arg2", "arg3"].forEach(k => (A.txt[k] || "").replace(/\bcards?\s*(\d+)/gi, (m, n) => { if (+n >= 1 && +n <= CARDS.length) found.add(+n); return m; }));
+  ["arg1", "arg2", "arg3"].forEach(k => (A.txt[k] || "").replace(/\bparts?\s*(\d+)/gi, (m, n) => { if (+n >= 1 && +n <= INFOPACK.parts.length) found.add(+n); return m; }));
   return [...found].sort((a, b) => a - b);
 };
 function handScreen(){
@@ -165,6 +158,7 @@ function wire(){
   const S = $("screen");
   const nm = $("nm"); if (nm) nm.addEventListener("input", () => { A.name = nm.value; save(); drawStrip(); });
   const tp = $("topic"); if (tp) tp.addEventListener("input", () => { A.topic = tp.value; save(); });
+  S.querySelectorAll("input[data-name]").forEach(el => el.addEventListener("input", () => { A.names[el.dataset.name] = el.value; save(); drawStrip(); }));
   S.querySelectorAll("textarea[data-key]").forEach(ta => ta.addEventListener("input", () => { A.txt[ta.dataset.key] = ta.value; save(); noteFor(ta.dataset.key); drawStrip(); }));
   S.querySelectorAll("[data-readel]").forEach(b => b.onclick = () => readEls([b.parentElement.querySelector(".rd, p")]));
   S.querySelectorAll("[data-sayans]").forEach(b => b.onclick = () => speak(A.txt[b.dataset.sayans] || "Nothing written yet."));
@@ -182,9 +176,9 @@ function wire(){
   S.querySelectorAll("[data-tint]").forEach(b => b.onclick = () => { if (!steady()) return; A.tint = b.dataset.tint; save(); applyTint(); render(); });
   S.querySelectorAll("[data-team]").forEach(b => b.onclick = () => { if (!steady()) return; A.team = A.team === b.dataset.team ? "" : b.dataset.team; save(); render(); });
   S.querySelectorAll("[data-spk]").forEach(b => b.onclick = () => { if (!steady()) return; A.spk = A.spk === +b.dataset.spk ? 0 : +b.dataset.spk; save(); render(); });
-  S.querySelectorAll("[data-stem],[data-card]").forEach(b => b.addEventListener("pointerdown", e => e.preventDefault()));
+  S.querySelectorAll("[data-stem],[data-part]").forEach(b => b.addEventListener("pointerdown", e => e.preventDefault()));
   S.querySelectorAll("[data-stem]").forEach(b => b.onclick = () => { if (!steady()) return; caretInsert(b.dataset.stem, BOXES.find(x => x.key === b.dataset.stem).starter); });
-  S.querySelectorAll("[data-card]").forEach(b => b.onclick = () => { if (!steady()) return; caretInsert("arg2", "(card " + b.dataset.card + ")"); });
+  S.querySelectorAll("[data-part]").forEach(b => b.onclick = () => { if (!steady()) return; caretInsert("arg2", "(info pack part " + b.dataset.part + ")"); });
   S.querySelectorAll("[data-undo]").forEach(b => {
     b.addEventListener("pointerdown", e => e.preventDefault());
     b.onclick = () => {
@@ -202,7 +196,9 @@ function wire(){
 
 /* ---------- the printed copy, the copied text, the class row ---------- */
 const mins = () => Math.round((A.secs || 0) / 60);
-const cardList = () => cardsUsed().map(n => n + " " + CARDS[n - 1][0]).join(", ") || "none named";
+const partList = () => partsUsed().map(n => n + " " + INFOPACK.parts[n - 1].title).join(", ") || "none named";
+const nameOf = k => (A.names[k] || "").trim();
+const namesLine = pre => [1, 2, 3].map(n => "speaker " + n + " " + (nameOf(pre + n) || "(no name)")).join(", ");
 const logText = () => FS ? "Left full screen or the page " + exits() + " time" + (exits() === 1 ? "" : "s") + "." : "This browser has no full screen, so the page was not locked.";
 function buildPrint(){
   $("print").innerHTML = `
@@ -211,34 +207,38 @@ function buildPrint(){
     <p><b>Topic:</b> ${esc(topicText())}</p>
     <p><b>Supports used:</b> ${esc(supportsUsed())} &nbsp; <b>Time on the page:</b> about ${mins()} minutes &nbsp; <i>Done on the online version.</i></p>
     ${GROUPS.map(g => `<h2>${GLYPH[g.kind]} ${esc(g.title)}${g.sub ? " <small>(" + esc(g.sub) + ")</small>" : ""}</h2>
-      ${g.boxes.map(b => `<p><b>${esc(boxLabel(b))}</b></p><div class="ans">${esc(A.txt[b.key] || "")}</div>`).join("")}`).join("")}
-    <h2>Evidence cards named in my argument</h2><p>${esc(cardList())}</p>
+      ${g.boxes.map(b => `<p><b>${esc(boxLabel(b))}${b.name ? ": " + esc(nameOf(b.name)) : ""}</b></p><div class="ans">${esc(A.txt[b.key] || "")}</div>`).join("")}`).join("")}
+    <h2>Info pack parts named in my argument</h2><p>${esc(partList())}</p>
     <h2>Log</h2><p>${esc(logText())}</p>
     ${exits() ? `<p>${logLines().map(esc).join("<br>")}</p>` : ""}
     <p style="font-size:9pt;color:#555">${esc(HANDIN_LINE)}</p>`;
 }
 function plainText(){
   return ["Debate planner", "Name: " + A.name, "My team: " + A.team, "Speaker number: " + (A.spk || ""), "Topic: " + topicText(), "Supports used: " + supportsUsed(), "Time on the page: about " + mins() + " minutes", ""]
-    .concat(GROUPS.flatMap(g => [GLYPH[g.kind] + " " + g.title.toUpperCase() + (g.sub ? " (" + g.sub + ")" : "")].concat(g.boxes.map(b => boxLabel(b) + "\n  " + (A.txt[b.key] || "(nothing written)"))).concat([""])))
-    .concat(["Evidence cards named in my argument: " + cardList(), "Log: " + logText()]).concat(logLines()).join("\n");
+    .concat(GROUPS.flatMap(g => [GLYPH[g.kind] + " " + g.title.toUpperCase() + (g.sub ? " (" + g.sub + ")" : "")].concat(g.boxes.map(b => boxLabel(b) + (b.name ? ": " + (nameOf(b.name) || "(no name)") : "") + "\n  " + (A.txt[b.key] || "(nothing written)"))).concat([""])))
+    .concat(["Info pack parts named in my argument: " + partList(), "Log: " + logText()]).concat(logLines()).join("\n");
 }
-/* One tab-separated row for a shared sheet, 26 columns:
+/* One tab-separated row for a shared sheet, 31 columns:
    1 name, 2 date, 3 minutes on the page, 4 team, 5 speaker number,
-   6 to 22 words in each of the 17 boxes, in BOXES order (goal, speaker 1, 2, 3 argues; intro 1, 2; argument 1, 2, 3;
+   6 to 22 words in each of the 17 boxes, in this order (goal, speaker 1, 2, 3 argues; intro 1, 2; argument 1, 2, 3;
    get ready 1, 2; while they speak 1, 2; my rebuttal 1, 2; after the debate 1, 2),
-   23 evidence card numbers named in the argument (comma separated), 24 times out of full screen ("no lock" if the browser has none),
-   25 the argument text (the three argument boxes, joined), 26 the rebuttal text (the two rebuttal boxes, joined).
+   23 info pack part numbers named in the argument (comma separated; before 7 December 2026 this was evidence card numbers), 24 times out of full screen ("no lock" if the browser has none),
+   25 the argument text (the three argument boxes, joined), 26 the rebuttal text (the two rebuttal boxes, joined),
+   27 our team's names, 28 their team's names (each "speaker n name"), 29 to 31 words in each of the Their team boxes.
+   The Their team columns come last so a sheet started before they existed keeps its columns.
    It counts words and names; it cannot tell you whether any of it is good. */
 function classRow(){
   const clean = t => String(t || "").replace(/[\t\r\n]+/g, " ").trim();
   const join = keys => clean(keys.map(k => clean(A.txt[k])).filter(Boolean).join(" "));
   return [clean(A.name), new Date().toLocaleDateString("en-AU"), mins(), clean(A.team), A.spk || ""]
-    .concat(BOXES.map(b => wc(A.txt[b.key])))
-    .concat([cardsUsed().join(","), FS ? exits() : "no lock", join(["arg1", "arg2", "arg3"]), join(["myreb1", "myreb2"])]).join("\t");
+    .concat(BOXES.filter(b => b.group !== "them").map(b => wc(A.txt[b.key])))
+    .concat([partsUsed().join(","), FS ? exits() : "no lock", join(["arg1", "arg2", "arg3"]), join(["myreb1", "myreb2"]),
+      clean(namesLine("us")), clean(namesLine("them"))])
+    .concat(GROUP.them.boxes.map(b => wc(A.txt[b.key]))).join("\t");
 }
 
 $("readPage").onclick = () => { if (!steady()) return; if (reading) stopReading(); else readEls(readPageEls()); };
-A.sup = Object.assign({ big:false, read:false, mic:false }, A.sup); A.used = A.used || {}; A.txt = A.txt || {};
+A.sup = Object.assign({ big:false, read:false, mic:false }, A.sup); A.used = A.used || {}; A.txt = A.txt || {}; A.names = A.names || {};
 setZoom(A.zoom); applyTint(); applySupports(); setReadUI();
 render();
 if (A.sup.mic && SR) openMic();

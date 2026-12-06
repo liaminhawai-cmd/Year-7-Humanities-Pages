@@ -276,8 +276,8 @@ SITE = [
            ("&#128081;", "4.3 Qin Shi Huang: two views", "../qin/",
             "Two paintings, two views of the first emperor: the booklet and the bump it up wall.", None),
            ("&#127908;", "4.3 Debate: should we commemorate Qin Shi Huang?", "../debate/",
-            "Everything for the debate in one place: the speaking order and timer, with a Batman demo, and the planner, "
-            "evidence cards and rubric to print or edit.", None),
+            "Everything for the debate in one place: the video to take notes from, the speaking order and timer, with a Batman demo, "
+            "and the planner, info pack and rubric to print or edit.", None),
            ("&#129521;", "3.2 Bump it up: the Great Wall", "../great-wall/bump-it-up.html",
             "Was the Great Wall a success? A photo of the Ming wall, a historian's interpretation and a video's own words. "
             "Foundation to Level 10 on three rubric rows, with historical interpretations.", None)]),
@@ -326,15 +326,20 @@ SITE = [
         # not linked from any page: only students who were given its address reach it.
         ("Next lesson", None, [
           ("&#127908;", "Debate: should we commemorate Qin Shi Huang?", "../debate/",
-           "The speaking order and timer, the planner, evidence cards and rubric.", None)]),
+           "The video, the speaking order and timer, the planner, info pack and rubric.", None)]),
       ]),
 
  dict(path="history/debate/index.html", cls="history", depth=2, kicker="History &middot; Ancient China 4.3",
       title="Debate: should we commemorate Qin Shi Huang?",
-      intro="Everything for the debate in one place: the speaking order and timer to project, and the planner, "
-            "evidence cards and rubric to print or edit.",
+      intro="Everything for the debate in one place: the video and the speaking order and timer to project, and the planner, "
+            "info pack and rubric to print or edit.",
       back=("../china/", "Ancient China"),
       sections=[
+        ("Watch and take notes", "project it", [
+          ("&#127909;", "The life of Qin Shi Huang (video)", "https://youtu.be/dGjwi5QCR7w",
+           "About 6 minutes. Notes in two columns: what he built and changed (for), the harm he did (against). "
+           "It gets some things wrong: books were not printed, its wall figures are the later Ming wall, nobody knows how many died, "
+           "and historians doubt the scholars-buried-alive story. Part 5 of the info pack is about that story.", None)]),
         ("Run the debate", "project it", [
           ("&#127908;", "Speaking order and timer", "debate.html",
            "Starts on the Qin Shi Huang topic, 3 v 3; type your own topic or change the team sizes. Shows whose turn it is, "
@@ -342,15 +347,16 @@ SITE = [
            "two arguments a side are planned as dot points, the third is left for the class.", None)]),
         ("Plan online", "for a student who works better on a device", [
           ("&#128187;", "Debate planner online", "planner.html",
-           "The paper planner as an online page: our team, my intro, my argument with the evidence cards beside it, get ready to rebut, "
+           "The paper planner as an online page: our team with names, my intro, my argument with the info pack beside it, their team with names, get ready to rebut, "
            "while they speak, my rebuttal, after the debate. Sentence starters, Read to me, voice typing, big buttons, zoom. Saves as you type; prints and copies for the teacher.", None)]),
         ("Print and edit", "Word to edit, PDF to print", [
           ("&#128221;", "Debate planner (Word)", "../../print/China-4.3-Debate-planner.docx",
-           "2 A4 pages: our team, my intro, my one argument; get ready to rebut, while they speak, my rebuttal, after the debate.", None),
+           "2 A4 pages: our team (names and what each argues), my intro, my one argument; their team (names and what each argued), get ready to rebut, while they speak, my rebuttal, after the debate.", None),
           ("&#128424;", "Debate planner (PDF)", "../../print/China-4.3-Debate-planner.pdf", "The same, ready to print.", None),
-          ("&#128221;", "Evidence cards (Word)", "../../print/China-4.3-Debate-evidence-cards.docx",
-           "2 A4 pages, 16 cards to cut out. Every card can help either team; one is blank for your own.", None),
-          ("&#128424;", "Evidence cards (PDF)", "../../print/China-4.3-Debate-evidence-cards.pdf", "The same, ready to print.", None),
+          ("&#128214;", "Info pack (PDF)", "../../print/China-4.3-Debate-info-pack.pdf",
+           "4 A4 pages, one per group or one each: eight parts from Wikipedia and Simple English Wikipedia, word for word, "
+           "with plain words beside the harder extracts. Facts for both teams.", None),
+          ("&#128221;", "Info pack (Word)", "../../print/China-4.3-Debate-info-pack.docx", "The same, to edit.", None),
           ("&#128221;", "Rubric and feedback slips (Word)", "../../print/China-4.3-Debate-rubric.docx",
            "1 A4 page: the Learning Continuum rows for historical significance and Ethical Capability (consequences of actions, ethical conflicts), "
            "and six feedback slips.", None),
