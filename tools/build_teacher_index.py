@@ -21,8 +21,9 @@ reaches links to it. Several walls are hidden so the class does not see the
 models before drafting (AGENTS.md), and this page lists them all.
 
 Class OneNote pages come from tools/onenote_pages.json: every lesson page in
-the class notebook's History sections, with its web link and a PDF copy (on
-this site where cleared, otherwise in the private repo). To refresh, run
+the class notebook's History sections, with its web link, and a PDF copy of
+the skill-based lessons built for this course (on this site where cleared,
+otherwise in the private repo). The school's original pages are linked only. To refresh, run
 curriculum/history/export-onenote.ps1 in the private repo, then copy its
 onenote-pages.json here with each "file" given as the repo path.
 
@@ -276,7 +277,7 @@ def build():
             for pg in pages:
                 if onenote_row(pg["title"], ids) == lid:
                     placed += 1
-                    one.append(link(pg["link"], pg["title"]) + " &middot; " + pdf_link(pg["file"]))
+                    one.append(link(pg["link"], pg["title"]) + (" &middot; " + pdf_link(pg["file"]) if pg["file"] else ""))
             items = []
             if unit["hub"] and re.match(r"^\d\.\d$", lid):
                 items.append(link(f"{unit['hub']}#{lid}", f"Vocab hub, lesson {lid}"))

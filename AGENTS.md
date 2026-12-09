@@ -705,15 +705,17 @@ walls above: not in `SITE`, noindex, linked from no student page.
   (assessments, a commercial play, textbook and stock pictures). Re-check a
   file before moving it from `HELD` to `PUBLISH`. This overrides "planning
   documents never go to a public repo" for these files only.
-- Class OneNote pages (all 49 History lesson pages, Rome, China and Ancient
-  Australia) come from `tools/onenote_pages.json`: title, web link and PDF
-  copy. The PDFs were exported from desktop OneNote by the private repo's
-  `curriculum/history/export-onenote.ps1` and live in its `<unit>/onenote/`.
-  19 are also on this site (the China pages built here, and pages without
-  pictures); the rest stay private for textbook and stock pictures. Each page
-  joins the lesson row its title starts with; `ONENOTE_ROW` places the rest.
-  Only the notebook's `_Content Library` is ever read: never export a student
-  section.
+- Class OneNote links: every History lesson page in the class notebook (49,
+  Rome, China and Ancient Australia) comes from `tools/onenote_pages.json`
+  with its web link, and joins the lesson row its title starts with
+  (`ONENOTE_ROW` places the rest). Only the seven skill-based lessons built
+  for this course also get a PDF copy (December 2026, the teacher's decision:
+  the school's original pages are linked, never copied or published): China
+  2.1, 2.1r, 2.1w, 2.4, 3.1 and 3.2 on this site, and the Rome 4.3 modified
+  lesson in the private repo only, because it carries a textbook
+  illustration. The private repo's `curriculum/history/export-onenote.ps1`
+  re-exports them. Only the notebook's `_Content Library` is ever read: never
+  export a student section.
 - A hidden page stays hidden from students: list it here, not in `SITE`.
 
 ### 21. A push to `main` is a publication. Draft on a branch.

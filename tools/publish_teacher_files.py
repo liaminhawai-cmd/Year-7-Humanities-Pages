@@ -86,30 +86,15 @@ PUBLISH = [("main", p) for p in [
     AA + "word-book-options/Word book A - full unit.pdf",
     AA + "word-book-options/Word book B - full unit.pdf",
     AA + "word-book-options/Word book C - full unit.pdf",
-    # Class OneNote pages (PDF exports, curriculum/history/export-onenote.ps1). Published:
-    # the China lesson pages built for this site, whose pictures are public domain and
-    # credited, and pages with no pictures. Every other OneNote page stays private: they
-    # carry textbook illustrations, a scanned textbook page, stock graphics and video
-    # stills of unknown licence.
-    AR + "onenote/01-vocabulary.pdf",
-    AR + "onenote/02-sequence.pdf",
-    AR + "onenote/03-topic-1-introduction-to-ancient-rome.pdf",
-    AR + "onenote/05-1.1-cause-and-effect.pdf",
-    AR + "onenote/08-1.2-table.pdf",
-    AR + "onenote/11-event-summary.pdf",
-    AR + "onenote/13-topic-2-roman-society.pdf",
-    AR + "onenote/19-topic-3-politics-beliefs-and-values.pdf",
-    AR + "onenote/22-topic-4-law-force-and-technology.pdf",
-    AC + "onenote/02-introduction-to-ancient-china.pdf",
-    AC + "onenote/06-society-in-ancient-china.pdf",
+    # Class OneNote pages built for this course (PDF exports, curriculum/history/export-onenote.ps1),
+    # pictures public domain and credited. The Rome 4.3 modified lesson stays private: it
+    # carries a textbook illustration. The school's original pages are linked, never copied.
     AC + "onenote/07-2.1-sources-and-significance-alternative-lesson.pdf",
     AC + "onenote/08-2.1r-sources-and-significance-the-reading.pdf",
     AC + "onenote/09-2.1w-sources-and-significance-the-worksheet.pdf",
     AC + "onenote/12-2.4-the-three-ways.pdf",
-    AC + "onenote/13-historical-significance-and-source-analysis.pdf",
     AC + "onenote/14-3.1-the-terracotta-army.pdf",
     AC + "onenote/15-3.2-the-great-wall.pdf",
-    AC + "onenote/16-2.5-source-analysis-skills.pdf",
 ]] + [(DRAFTS, p) for p in [
     HW + "README.md",
     HW + "word-list.md",
@@ -140,6 +125,7 @@ HELD = {
     AA + "cat-2026/Year 7 History CAT 1 - Practice (revision sources).docx": "assessment practice; museum photographs of unknown licence",
     AA + "cat-2026/Year 7 History CAT 1 - ELC Practice.docx": "assessment practice",
     AA + "aboriginal-culture-answers-visual.docx": "stock pictures",
+    AR + "onenote/26-4.3-the-roman-army-modified-skill-based-lesson.pdf": "textbook illustration of the army",
 }
 
 
