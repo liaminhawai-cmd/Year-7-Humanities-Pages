@@ -20,9 +20,11 @@ not in SITE in build_index_pages.py, carries noindex, and no page a student
 reaches links to it. Several walls are hidden so the class does not see the
 models before drafting (AGENTS.md), and this page lists them all.
 
-Rome's OneNote links are read from history/vesuvius/revision.html, where they
-already live, so they are not typed twice. No OneNote links exist here for
-China or Australia yet: add them to ONENOTE below.
+Class OneNote pages come from tools/onenote_pages.json: every lesson page in
+the class notebook's History sections, with its web link and a PDF copy (on
+this site where cleared, otherwise in the private repo). To refresh, run
+curriculum/history/export-onenote.ps1 in the private repo, then copy its
+onenote-pages.json here with each "file" given as the repo path.
 
 The workflow regenerates this page and fails if it differs, so a new file on
 the site cannot go unlisted. The lesson tables are the data block below: add a
@@ -37,7 +39,9 @@ from urllib.parse import quote, unquote
 PRIVATE = "https://github.com/liaminhawai-cmd/Year-7-Humanities/blob/main/"
 
 # ======================= DATA: edit this block =======================
-# Each lesson: (id, title, onenote keys, site paths or globs, private repo paths).
+# Each lesson: (id, title, [], site paths or globs, private repo paths).
+# Class OneNote pages need no typing: they come from tools/onenote_pages.json and
+# join the row whose id starts their title ("2.1r - ..." joins 2.1), or ONENOTE_ROW.
 # Site paths are relative to the site root; a glob may match several files.
 # A site path that matches nothing stops the build, so a typo cannot hide a row.
 AR = "curriculum/history/ancient-rome/"
@@ -46,26 +50,26 @@ AA = "curriculum/history/ancient-australia/"
 
 UNITS = [
   dict(name="Ancient Rome", page="history/vesuvius/", hub="history/vesuvius/vocab-hub.html", lessons=[
-    ("1.1", "The Origins of Rome", ["1.1", "1.1ce", "1.1rv"], [],
+    ("1.1", "The Origins of Rome", [], [],
      [AR + "romulus-and-remus-student.pdf", AR + "romulus-and-remus-teacher-guide.pdf"]),
-    ("1.2", "Geography of Ancient Rome", ["1.2", "1.2t"], [], []),
-    ("1.3", "The Rise of the Romans", ["1.3"], [], []),
-    ("1.4", "The Spreading Empire", ["1.4", "1.4es", "1.4cc"], ["history/hannibal/bump-it-up.html"],
+    ("1.2", "Geography of Ancient Rome", [], [], []),
+    ("1.3", "The Rise of the Romans", [], [], []),
+    ("1.4", "The Spreading Empire", [], ["history/hannibal/bump-it-up.html"],
      ["1.4 Cause and Effect + Chronology task.docx"]),
-    ("2.1", "Social Groups and Classes", ["2.1"], [],
+    ("2.1", "Social Groups and Classes", [], [],
      [AR + "social-classes-role-cards.docx", AR + "social-classes-roleplay-guide.docx", AR + "social-classes-roleplay.pptx"]),
-    ("2.2", "The Rights of Citizens", ["2.2", "2.2w", "2.2ws"], ["history/vesuvius/rights-of-citizens.html"], []),
-    ("2.3", "Peasants and Slaves", ["2.3"], [], []),
-    ("3.1", "Roman Republic to Roman Empire", ["3.1"], [], []),
-    ("3.2", "Religion", ["3.2"], [], [AR + "3.2 Religion formative - Why did Rome become Christian.docx"]),
-    ("4.1", "Roman Law", ["4.1"], [],
+    ("2.2", "The Rights of Citizens", [], ["history/vesuvius/rights-of-citizens.html"], []),
+    ("2.3", "Peasants and Slaves", [], [], []),
+    ("3.1", "Roman Republic to Roman Empire", [], [], []),
+    ("3.2", "Religion", [], [], [AR + "3.2 Religion formative - Why did Rome become Christian.docx"]),
+    ("4.1", "Roman Law", [], [],
      [AR + "lesson-4-1-roman-law-worksheet.docx", AR + "lesson-4-1-roman-law-worksheet-low-literacy.docx"]),
-    ("4.2", "Roman Technology", ["4.2"], [],
+    ("4.2", "Roman Technology", [], [],
      [AR + "lesson-4-2-roman-technology-worksheet.docx", AR + "lesson-4-2-roman-technology-worksheet-low-literacy.docx"]),
-    ("4.3", "The Roman Army", ["4.3", "4.3m"], ["history/army/bump-it-up.html", "history/army/*.docx"],
+    ("4.3", "The Roman Army", [], ["history/army/bump-it-up.html", "history/army/*.docx"],
      [AR + "lesson-4-3-roman-army-lesson-page.docx", AR + "lesson-4-3-roman-army-plan.docx",
       AR + "lesson-4-3-roman-army-worksheet.docx", AR + "lesson-4-3-roman-army-worksheet-low-literacy.docx"]),
-    ("5.1", "The Fall of Rome", ["5.1"], [], []),
+    ("5.1", "The Fall of Rome", [], [], []),
     ("CAT", "Assessment and revision", [],
      ["history/vesuvius/bump-it-up.html", "history/fall/bump-it-up.html", "history/vesuvius/revision.html", "history/rome-cat/index.html"],
      [AR + "cat/Year 7 History - Ancient Rome CAT - From Republic to Empire.docx",
@@ -78,6 +82,9 @@ UNITS = [
      [AR + "ancient-rome-101-student-worksheet.docx", AR + "ancient-rome-101-answer-key.docx"]),
   ]),
   dict(name="Ancient China", page="history/china/", hub="history/china/vocab-hub.html", lessons=[
+    ("1.1", "Chronology of Ancient China", [], [], []),
+    ("1.2", "Geography of Ancient China", [], [], []),
+    ("1.3", "Chronology Skills", [], [], []),
     ("2.1", "Introduction to Source Analysis (Cai Lun)", [],
      ["history/cai-lun/bump-it-up.html", "history/cai-lun/accessible.html", "history/cai-lun/*.docx", "print/China-2.1w-*"],
      [AC + "lesson-2-1-sources-and-significance-lesson-page.docx", AC + "lesson-2-1-sources-and-significance.pdf",
@@ -90,6 +97,7 @@ UNITS = [
      ["history/three-ways/bump-it-up.html", "history/three-ways/accessible.html", "print/China-2.4-*"],
      [AC + "lesson-2-4-lesson-page.docx", AC + "lesson-2-4-stop-and-jot.pdf", AC + "lesson-2-4-key.pdf",
       AC + "lesson-2-4-reading-buddhism.pdf", AC + "lesson-2-4-reading-confucianism.pdf", AC + "lesson-2-4-reading-daoism.pdf"]),
+    ("2.5", "Source Analysis Skills", [], [], []),
     ("3.1", "Terracotta Warriors", [],
      ["history/terracotta/bump-it-up.html", "history/terracotta/accessible.html", "print/China-3.1-*"],
      [AC + "lesson-3-1-lesson-page.docx", AC + "lesson-3-1-stop-and-jot.pdf", AC + "lesson-3-1-key.pdf"]),
@@ -107,7 +115,14 @@ UNITS = [
      [AC + "ancient-china-reading-pack.pdf", AC + "ancient-china-reading-pack-teacher-key.pdf", AC + "final-six-lessons.docx"]),
   ]),
   dict(name="Ancient Australia", page="history/batman/", hub=None, lessons=[
-    ("2.2", "Kinship", [], [], ["kinshipsourceanalysisworkshdeet2.docx"]),
+    ("1", "Migration to Australia", [], [], []),
+    ("2", "Geography, languages, seasons", [], [], []),
+    ("3", "Beliefs and values", [], [], []),
+    ("4", "Living off the land", [], [], []),
+    ("5", "Kinship and family relationships", [], [], ["kinshipsourceanalysisworkshdeet2.docx"]),
+    ("6", "Trade, warfare and funerary customs", [], [], []),
+    ("7", "Significance of Lake Mungo", [], [], []),
+    ("8", "Conserving the past", [], [], []),
     ("CAT", "Assessment", [], [],
      [AA + "cat-2026/Year 7 History CAT 1 - Source Analysis (2026) - by skill.docx",
       AA + "cat-2026/Year 7 History CAT 1 - ELC (2026).docx",
@@ -126,8 +141,9 @@ UNITS = [
   ]),
 ]
 
-# OneNote page links for units other than Rome: {"China 2.2": "https://..."}
-ONENOTE = {}
+# OneNote pages whose title does not start with their lesson number.
+ONENOTE_ROW = {"Revision Task: The origins of Ancient Rome": "1.1", "Event summary": "1.4"}
+UNIT_DIR = {"Ancient Rome": "ancient-rome", "Ancient China": "ancient-china", "Ancient Australia": "ancient-australia"}
 # ======================= END OF DATA =======================
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -149,17 +165,34 @@ def tracked():
     return sorted(f for f in out.splitlines() if f)
 
 
-def rome_onenote():
-    """The Rome OneNote links, read from the revision page's PAGES table."""
-    src = (ROOT / "history/vesuvius/revision.html").read_text(encoding="utf-8")
-    nb = re.search(r'const NB = "([^"]+)"', src).group(1)
-    tail = re.search(r'const PG = \(path, part\) => NB \+ path \+ "([^"]+)" \+ part \+ "([^"]+)"', src)
-    pages = {}
-    for key, title, path, part in re.findall(r'"([0-9][^"]*)":\s*\["([^"]*)",\s*PG\("([^"]+)",\s*"([^"]+)"\)\]', src):
-        pages[key] = (title, nb + path + tail.group(1) + part + tail.group(2))
-    for key, title in re.findall(r'"([0-9][^"]*)":\s*\["([^"]*)",\s*null\]', src):
-        pages[key] = (title, None)
-    return pages
+def onenote_pages():
+    """Class OneNote pages by unit, from tools/onenote_pages.json.
+
+    That file is written from the private repo's onenote-pages.json, which
+    curriculum/history/export-onenote.ps1 makes from desktop OneNote: each
+    page's title, web link and PDF copy, in notebook order."""
+    import json
+    rows = json.loads((ROOT / "tools/onenote_pages.json").read_text(encoding="utf-8"))
+    by_unit = {}
+    for r in rows:
+        by_unit.setdefault(r["unit"], []).append(r)
+    return by_unit
+
+
+def onenote_row(title, ids):
+    """The lesson row a OneNote page belongs in: its leading number, else Unit."""
+    if title in ONENOTE_ROW:
+        return ONENOTE_ROW[title]
+    m = re.match(r"(\d+(?:\.\d+)?)[a-z]?(?:\s|$)", title)
+    return m.group(1) if m and m.group(1) in ids else "Unit"
+
+
+def pdf_link(private_path):
+    """The PDF copy of a file: on this site if published, else the private repo."""
+    copy = site_copy(private_path)
+    if (ROOT / copy).exists():
+        return link(copy, "PDF")
+    return link(PRIVATE + quote(private_path), "PDF", up="") + ' <span class="hid">private</span>'
 
 
 def reachable(files):
@@ -198,7 +231,7 @@ def title_of(path):
     if path.endswith(".html"):
         m = re.search(r"<title>([^<]*)</title>", (ROOT / path).read_text(encoding="utf-8", errors="ignore"))
         if m and m.group(1).strip():
-            return html.unescape(m.group(1).strip()).replace(" — ", ": ")  # house style: no em dashes
+            return html.unescape(m.group(1).strip()).replace(" \u2014 ", ": ")  # house style: no em dashes
     return pathlib.PurePosixPath(path).name
 
 
@@ -229,19 +262,21 @@ def build():
     docs = [f for f in files if DOCS.search(f) and not f.startswith(("tools/", ".github/", "teacher/"))]
     reach = reachable(files)
     hidden = '<span class="hid">not linked for students</span>'
-    rome = rome_onenote()
+    notes = onenote_pages()
     out = []
 
     # ---- 1. lesson by lesson
     for unit in UNITS:
         rows = []
+        ids = {lesson[0] for lesson in unit["lessons"]}
+        pages = notes.get(UNIT_DIR[unit["name"]], [])
+        placed = 0
         for lid, title, keys, site, private in unit["lessons"]:
             one = []
-            for k in keys:
-                t, url = rome[k]
-                one.append(link(url, t) if url else f"{html.escape(t)} <span class=\"hid\">no link yet</span>")
-            if not keys and f"{unit['name'].split()[-1]} {lid}" in ONENOTE:
-                one.append(link(ONENOTE[f"{unit['name'].split()[-1]} {lid}"], f"{lid} {title}"))
+            for pg in pages:
+                if onenote_row(pg["title"], ids) == lid:
+                    placed += 1
+                    one.append(link(pg["link"], pg["title"]) + " &middot; " + pdf_link(pg["file"]))
             items = []
             if unit["hub"] and re.match(r"^\d\.\d$", lid):
                 items.append(link(f"{unit['hub']}#{lid}", f"Vocab hub, lesson {lid}"))
@@ -266,6 +301,8 @@ def build():
                 f"<td>{'<br>'.join(one) or '<span class=hid>none</span>'}</td>"
                 f"<td>{'<br>'.join(items) or '<span class=hid>nothing</span>'}</td>"
                 f"<td>{'<br>'.join(priv) or '<span class=hid>nothing</span>'}</td></tr>")
+        if placed != len(pages):
+            raise SystemExit(f"teacher index: {unit['name']}: {len(pages) - placed} OneNote pages have no row")
         out.append(
             f'<section><h2>{html.escape(unit["name"])} <span class="sub">lesson by lesson; '
             f'{link(unit["page"], "the topic page")}</span></h2>'
