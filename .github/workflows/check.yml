@@ -73,10 +73,13 @@ jobs:
           # If someone hand-edits an index page, that edit is lost the next time
           # anyone runs the generator — so fail now rather than lose it later.
           python3 tools/build_index_pages.py > /dev/null
+          # The teacher index lists every file on the site, so a file added
+          # without re-running this fails here instead of going unlisted.
+          python3 tools/build_teacher_index.py > /dev/null
           if ! git diff --quiet; then
             echo "::error::an index page differs from what the site map generates"
             git diff --stat
-            echo "Edit tools/build_index_pages.py and re-run it, do not edit index pages by hand."
+            echo "Edit tools/build_index_pages.py (or build_teacher_index.py) and re-run both, do not edit index pages by hand."
             exit 1
           fi
           echo "index pages match the site map"

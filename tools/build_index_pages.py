@@ -250,11 +250,15 @@ SITE = [
                    "with his officials"),
       sections=[
         ("Lessons", None, [
+           ("&#128424;", "2.1 Printed sheet: sources and significance", "../../print/China-2.1w-Sources-and-significance-Worksheet.pdf",
+            "The paper sheet for lesson 2.1, ready to print.", None),
            ("&#129417;", "2.2 Bump it up: Fu Hao's owl", "../fu-hao/bump-it-up.html",
             "A bronze owl-shaped wine vessel from the tomb of Fu Hao, a wife of a Shang king, analysed Foundation to Level 10 on three rubric rows: "
             "origin, features and purpose; historical context; accuracy, usefulness and reliability. Starts with the Shang context.", None),
            ("&#128187;", "2.2 Social groups: the whole lesson online", "../fu-hao/accessible.html",
             "For a student who works better on a device: stop and jot for the video with sentence starters, then the Fu Hao owl analysed with starters for each rubric row, and a check of what you included. Read to me, voice typing, big buttons, zoom. Goes full screen.", None),
+           ("&#128424;", "2.2 Printed sheet: stop and jot and source analysis", "../../print/China-2.2-Stop-and-jot-and-source-analysis.pdf",
+            "The paper sheet for lesson 2.2, ready to print.", None),
            ("&#127982;", "2.3 Daily life", "../daily-life/module.html",
             "The whole lesson online: the words, the video and its questions, the readings at Year 6, 7 or 8, "
             "the ruling and working classes table, and two sources checked level by level. Goes full screen.", None),
@@ -264,23 +268,29 @@ SITE = [
            ("&#127862;", "2.4 Bump it up: the three ways", "../three-ways/bump-it-up.html",
             "Four sources, Foundation to Level 10 on three rubric rows. The model, The Three Vinegar Tasters, is open at every level; "
             "the three sources students write about have worked examples that open with the teacher's password at the end.", None),
+           ("&#128424;", "2.4 Printed sheet: stop and jot and recording sheet", "../../print/China-2.4-Stop-and-jot-and-recording-sheet.pdf",
+            "The paper sheet for lesson 2.4, ready to print.", None),
            ("&#128187;", "3.1 The Terracotta Army: the whole lesson online", "../terracotta/accessible.html",
             "For a student who works better on a device: the video in four stops with sentence starters, the going further question, then the kneeling archer analysed with starters for each rubric row. "
             "Read to me, voice typing, big buttons, zoom. Goes full screen.", None),
            ("&#128737;", "3.1 Bump it up: the kneeling archer", "../terracotta/bump-it-up.html",
             "A clay archer from the Terracotta Army: what it tells us about how Qin Shi Huang wanted to be seen, and whose point of view is missing. "
             "Foundation to Level 10 on three rubric rows, with historical perspectives.", None),
+           ("&#128424;", "3.1 Printed sheet: stop and jot and source analysis", "../../print/China-3.1-Stop-and-jot-and-source-analysis.pdf",
+            "The paper sheet for lesson 3.1, ready to print.", None),
            ("&#128187;", "3.2 The Great Wall: the whole lesson online", "../great-wall/accessible.html",
             "For a student who works better on a device: two videos in four stops with sentence starters, the myth hunt, then three sources on whether the wall was a success, with starters for each rubric row. "
             "Read to me, voice typing, big buttons, zoom. Goes full screen.", None),
+           ("&#129521;", "3.2 Bump it up: the Great Wall", "../great-wall/bump-it-up.html",
+            "Was the Great Wall a success? A photo of the Ming wall, a historian's interpretation and a video's own words. "
+            "Foundation to Level 10 on three rubric rows, with historical interpretations.", None),
+           ("&#128424;", "3.2 Printed sheet: stop and jot and source analysis", "../../print/China-3.2-Stop-and-jot-and-source-analysis.pdf",
+            "The paper sheet for lesson 3.2, ready to print.", None),
            ("&#128081;", "4.3 Qin Shi Huang: two views", "../qin/",
             "Two paintings, two views of the first emperor: the booklet and the bump it up wall.", None),
            ("&#127908;", "4.3 Debate: should we commemorate Qin Shi Huang?", "../debate/",
             "Everything for the debate in one place: the video to take notes from, the speaking order and timer, with a Batman demo, "
-            "and the planner, info pack and rubric to print or edit.", None),
-           ("&#129521;", "3.2 Bump it up: the Great Wall", "../great-wall/bump-it-up.html",
-            "Was the Great Wall a success? A photo of the Ming wall, a historian's interpretation and a video's own words. "
-            "Foundation to Level 10 on three rubric rows, with historical interpretations.", None)]),
+            "and the planner, info pack and rubric to print or edit.", None)]),
         ("Resources", None, wagoll(False,
            "Level 6 to Level 9: the CAT rubric's own bands. Tap the mural, tap any phrase. "
            "Downloads as one file for offline use.")),
