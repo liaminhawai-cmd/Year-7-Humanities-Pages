@@ -692,10 +692,15 @@ walls above: not in `SITE`, noindex, linked from no student page.
   missing from it. The workflow re-runs the generator and fails if the page
   differs, so after adding any page or document, run
   `python3 tools/build_teacher_index.py` and commit the result.
-- The lesson tables are the `UNITS` data block at the top of the script. When a
-  lesson gets something new (a wall, a sheet, a lesson page in the private
-  repository), add it to that lesson's row. A site path that matches no file
-  stops the build.
+- The page has one section per unit, in the order of the teacher's
+  end-of-year reflection (Business and Economics, Ancient Australia, Rome,
+  China, Landforms, Water in the World, Civics, archive), each grouped as the
+  reflection is: Key task, Worked examples (bump it up walls), Accessible
+  versions, Simulations, Vocab, Homework, then the lesson table and the rest
+  of the unit's folders. All of it is the `UNITS` data block at the top of the
+  script: add a path to a group or a lesson when something new is made. A
+  site path that matches no file stops the build. A file in no unit's
+  `folders` lands in "Menus and shared pages".
 - Teacher files from the private repository are live in `teacher/files/`
   (December 2026, the teacher's decision: "make em live as long as they don't
   have any student data"). `tools/publish_teacher_files.py` copies them with
