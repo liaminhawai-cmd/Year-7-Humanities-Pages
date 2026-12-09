@@ -6,8 +6,11 @@
 What it lists:
   1. Lesson by lesson, for Ancient Rome and Ancient China (and what Ancient
      Australia has): the class OneNote page, everything on this site made for
-     that lesson, and the worksheets, keys, lesson pages and plans kept in the
-     private Year-7-Humanities repository (links open only for its owner).
+     that lesson, and the worksheets, keys, lesson pages and plans from the
+     private Year-7-Humanities repository. Those cleared for publishing are
+     copied to teacher/files/ by tools/publish_teacher_files.py and linked
+     there; the rest link to the private repository, which opens only for its
+     owner, and say so.
   2. Every page and document on this site, folder by folder, read from the
      files themselves, each marked with whether a student can click their way
      to it from the home page. Nothing can be missing from this part.
@@ -110,8 +113,13 @@ UNITS = [
       AA + "cat-2026/Year 7 History CAT 1 - ELC (2026).docx",
       AA + "cat-2026/Year 7 History CAT 1 - Practice (revision sources).docx",
       AA + "cat-2026/Year 7 History CAT 1 - ELC Practice.docx"]),
+    ("HW", "Vocabulary homework, as set (from September)", [], ["history/homework/index.html"], []),
+    ("HW draft", "Vocabulary homework, August drafts (never set)", [], ["history/batman/vocab-homework.html"],
+     [AA + "vocabulary-homework/README.md", AA + "vocabulary-homework/word-list.md",
+      AA + "vocabulary-homework/homework-worksheets-1-3.md", AA + "vocabulary-homework/notes-for-vocab-hub.md",
+      "curriculum/history/Year-7-History-Tier-2-Vocabulary-List.docx"]),
     ("Unit", "Across the unit", [],
-     ["print/Ancient-Australia-*", "history/homework/index.html"],
+     ["print/Ancient-Australia-*"],
      [AA + "aboriginal-culture-answers.docx", AA + "aboriginal-culture-answers-visual.docx",
       AA + "word-book-options/OPTIONS.md", AA + "word-book-options/Word book A - full unit.pdf",
       AA + "word-book-options/Word book B - full unit.pdf", AA + "word-book-options/Word book C - full unit.pdf"]),
@@ -124,6 +132,15 @@ ONENOTE = {}
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = "teacher/index.html"
+FILES = "teacher/files/"
+PAGES_REPO = "https://github.com/liaminhawai-cmd/Year-7-Humanities-Pages/blob/main/"
+
+
+def site_copy(private_path):
+    """Where tools/publish_teacher_files.py puts its copy of a private file."""
+    p = private_path.replace("curriculum/history/", "", 1)
+    p = re.sub(r"[^a-z0-9./-]+", "-", p.lower())
+    return FILES + re.sub(r"-+(?=[./])|(?<=[./])-+", "", re.sub(r"-{2,}", "-", p))
 DOCS = re.compile(r"\.(html|pdf|docx|pptx)$", re.I)
 
 
@@ -208,7 +225,8 @@ def link(href, text, up="../"):
 
 def build():
     files = tracked()
-    docs = [f for f in files if DOCS.search(f) and not f.startswith(("tools/", ".github/")) and f != OUT]
+    # teacher/ is this page and its copies of the teacher files, all listed in the lesson tables
+    docs = [f for f in files if DOCS.search(f) and not f.startswith(("tools/", ".github/", "teacher/"))]
     reach = reachable(files)
     hidden = '<span class="hid">not linked for students</span>'
     rome = rome_onenote()
@@ -233,7 +251,16 @@ def build():
                     raise SystemExit(f"teacher index: {unit['name']} {lid}: no file matches {pat}")
                 for f in matched:
                     items.append(link(f, label(f)) + ("" if f in reach else " " + hidden))
-            priv = [link(PRIVATE + quote(p), label(p, private=True), up="") for p in private]
+            priv = []
+            for p in private:
+                copy = site_copy(p)
+                if not (ROOT / copy).exists():
+                    priv.append(link(PRIVATE + quote(p), label(p, private=True), up="")
+                                + ' <span class="hid">private: opens only when signed in to GitHub</span>')
+                elif copy.endswith(".md"):  # GitHub shows Markdown as a page; the site would serve it raw
+                    priv.append(link(PAGES_REPO + copy, label(p, private=True), up=""))
+                else:
+                    priv.append(link(copy, label(p, private=True)))
             rows.append(
                 f"<tr><th>{html.escape(lid)}</th><td><b>{html.escape(title)}</b></td>"
                 f"<td>{'<br>'.join(one) or '<span class=hid>none</span>'}</td>"
@@ -243,7 +270,7 @@ def build():
             f'<section><h2>{html.escape(unit["name"])} <span class="sub">lesson by lesson; '
             f'{link(unit["page"], "the topic page")}</span></h2>'
             '<table><thead><tr><th>Lesson</th><th>Title</th><th>Class OneNote</th>'
-            '<th>On this site</th><th>Private repository</th></tr></thead><tbody>'
+            '<th>On this site</th><th>Teacher files</th></tr></thead><tbody>'
             + "".join(rows) + "</tbody></table></section>")
 
     # ---- 2. every file, folder by folder
@@ -296,8 +323,8 @@ a:focus-visible{{outline:3px solid #c99a2e;outline-offset:2px}}
 </header>
 <main>
 {"".join(out)}
-<p class="note">Private repository links open only when signed in to GitHub as the repository's owner.
-Pages marked <i>not linked for students</i> are reached only by their address; most are hidden so the class
+<p class="note">Teacher files marked <i>private</i> stay in the private repository because they are assessments
+or hold someone else's copyright; they open only when signed in to GitHub as its owner. Pages marked <i>not linked for students</i> are reached only by their address; most are hidden so the class
 does not see the models before drafting. The 4.3 Qin page online shows textbook pages until 31 December 2026,
 so it stays unlinked for students.</p>
 </main>

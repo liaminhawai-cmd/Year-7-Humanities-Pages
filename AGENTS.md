@@ -696,6 +696,15 @@ walls above: not in `SITE`, noindex, linked from no student page.
   lesson gets something new (a wall, a sheet, a lesson page in the private
   repository), add it to that lesson's row. A site path that matches no file
   stops the build.
+- Teacher files from the private repository are live in `teacher/files/`
+  (December 2026, the teacher's decision: "make em live as long as they don't
+  have any student data"). `tools/publish_teacher_files.py` copies them with
+  author fields stripped; it runs locally, because the CI cannot read the
+  private repository. Its `PUBLISH` list was checked file by file for names
+  and third-party copyright; `HELD` lists the 21 that stay private and why
+  (assessments, a commercial play, textbook and stock pictures). Re-check a
+  file before moving it from `HELD` to `PUBLISH`. This overrides "planning
+  documents never go to a public repo" for these files only.
 - Rome's OneNote links are read from `history/vesuvius/revision.html`'s `PAGES`,
   not copied. China and Australia have none yet; they go in `ONENOTE`.
 - A hidden page stays hidden from students: list it here, not in `SITE`.
