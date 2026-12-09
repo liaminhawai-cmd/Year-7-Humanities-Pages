@@ -10,7 +10,7 @@ section has, in this order:
   1. A short note on how the unit's worked examples were used.
   2. Groups, as the reflection is organised: Key task, Worked examples (bump it
      up walls), Accessible versions, Simulations, Vocab, Homework.
-  3. Lesson by lesson (History units): the class OneNote page, everything on
+  3. Lesson by lesson (History units): the OneNote lesson PDF, everything on
      this site for that lesson, and the teacher files from the private
      Year-7-Humanities repository. Files cleared for publishing are copied to
      teacher/files/ by tools/publish_teacher_files.py and linked there; the
@@ -24,12 +24,13 @@ build_index_pages.py, carries noindex, and no page a student reaches links to
 it. Several walls are hidden so the class does not see the models before
 drafting (AGENTS.md), and this page lists them all.
 
-Class OneNote pages come from tools/onenote_pages.json: every lesson page in
-the class notebook's History sections, with its web link, and a PDF copy of
-the skill-based lessons built for this course. The school's original pages
-are linked only. To refresh, run curriculum/history/export-onenote.ps1 in the
-private repo, then copy its onenote-pages.json here with each "file" given as
-the repo path.
+OneNote lessons come from tools/onenote_pages.json: PDF copies of the
+skill-based lessons built for this course, exported from the class notebook.
+No links to the school's SharePoint OneNote go on this page (the teacher's
+decision, December 2026), and the school's original pages are not copied. To
+refresh, run curriculum/history/export-onenote.ps1 in the private repo, then
+copy the rows that have a PDF into onenote_pages.json, without their links,
+with each "file" given as the repo path.
 
 The workflow regenerates this page and fails if it differs, so a new file on
 the site cannot go unlisted. Everything below DATA is the data block: add a
@@ -49,9 +50,9 @@ PRIVATE = "https://github.com/liaminhawai-cmd/Year-7-Humanities/blob/main/"
 # Paths are site paths (globs allowed) unless they start with "private:", which
 # names a file in the private repository. A site path that matches nothing
 # stops the build, so a typo cannot hide an item.
-# Lessons: (id, title, site paths, private paths). OneNote pages need no typing:
-# each joins the row whose id starts its title ("2.1r - ..." joins 2.1), or
-# ONENOTE_ROW, or the Unit row.
+# Lessons: (id, title, site paths, private paths). OneNote lesson PDFs need no
+# typing: each joins the row whose id starts its title ("2.1r - ..." joins 2.1),
+# or ONENOTE_ROW, or the Unit row. A row with nothing in it is left out.
 AR = "private:curriculum/history/ancient-rome/"
 AC = "private:curriculum/history/ancient-china/"
 AA = "private:curriculum/history/ancient-australia/"
@@ -361,11 +362,11 @@ def private_item(p):
     return link(copy, label(p, private=True))
 
 
-def pdf_link(private_path):
+def pdf_link(private_path, text):
     copy = site_copy(private_path)
     if (ROOT / copy).exists():
-        return link(copy, "PDF")
-    return link(PRIVATE + quote(private_path), "PDF", up="") + ' <span class="hid">private</span>'
+        return link(copy, text + " (PDF)")
+    return link(PRIVATE + quote(private_path), text + " (PDF)", up="") + ' <span class="hid">private</span>'
 
 
 class Unit:
@@ -416,13 +417,15 @@ def build():
                 for pg in pages:
                     if onenote_row(pg["title"], ids) == lid:
                         placed += 1
-                        one.append(link(pg["link"], pg["title"]) + (" &middot; " + pdf_link(pg["file"]) if pg["file"] else ""))
+                        one.append(pdf_link(pg["file"], pg["title"]))
                 here = []
                 if spec.get("hub") and re.match(r"^\d\.\d$", lid):
                     here.append(link(f"{spec['hub']}#{lid}", f"Vocab hub, lesson {lid}"))
                 u.where = f"{spec['name']} {lid}"
                 here += u.items(site)
                 mine = [private_item(p[len("private:"):]) for p in private]
+                if not (one or here or mine):
+                    continue
                 none = '<span class="hid">none</span>'
                 rows.append(
                     f"<tr><th>{html.escape(lid)}</th><td><b>{html.escape(title)}</b></td>"
@@ -431,9 +434,9 @@ def build():
             if placed != len(pages):
                 raise SystemExit(f"teacher index: {spec['name']}: {len(pages) - placed} OneNote pages have no row")
             body.append(
-                f'<details><summary>Lesson by lesson: class OneNote, this site and teacher files '
-                f'<span class="sub">{len(spec["lessons"])} rows</span></summary>'
-                '<table><thead><tr><th>Lesson</th><th>Title</th><th>Class OneNote</th>'
+                f'<details><summary>Lesson by lesson: OneNote lessons, this site and teacher files '
+                f'<span class="sub">{len(rows)} lessons</span></summary>'
+                '<table><thead><tr><th>Lesson</th><th>Title</th><th>OneNote lesson</th>'
                 '<th>On this site</th><th>Teacher files</th></tr></thead><tbody>'
                 + "".join(rows) + "</tbody></table></details>")
 
@@ -498,7 +501,7 @@ a:focus-visible,summary:focus-visible{{outline:3px solid #c99a2e;outline-offset:
 <header class="history">
   <div class="kicker">Year 7 Humanities</div>
   <h1>Teacher index</h1>
-  <p>Unit by unit: the key task, worked examples, simulations, vocab and homework, then every lesson. Not linked from any student page.</p>
+  <p>Unit by unit: the key task, worked examples, simulations, vocab and homework, then the lessons. Not linked from any student page.</p>
   <a class="back" href="../">&larr; Home</a>
 </header>
 <main>
